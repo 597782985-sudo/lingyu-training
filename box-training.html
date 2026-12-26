@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸盒产品培训工作台 · 灵钰包装</title>
+<style>
+:root{
+  --ink:#141B16;
+  --green:#223C2A;
+  --green2:#2E5040;
+  --green3:#3D6A52;
+  --sage:#8FA394;
+  --cream:#F6F2E9;
+  --paper:#FFFCF6;
+  --line:#E3DCCB;
+  --line2:#EFE9DA;
+  --copper:#B4703A;
+  --copper-l:#EFD9BE;
+  --red:#A33B2A;
+  --shadow:0 1px 2px rgba(34,60,42,.05),0 8px 24px -12px rgba(34,60,42,.18);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei UI","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+  --num:"Bahnschrift SemiCondensed","Bahnschrift","DIN Alternate",var(--sans);
+  --sb:250px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 620px at 82% -8%,rgba(180,112,58,.09),transparent 62%),
+    radial-gradient(900px 520px at 4% 102%,rgba(34,60,42,.07),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(34,60,42,.016) 0 1px,transparent 1px 4px);
+}
+::selection{background:var(--copper-l);color:var(--green)}
+
+/* ---------- shell ---------- */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sb);z-index:40;
+  background:linear-gradient(168deg,#1A2C21 0%,#223C2A 52%,#1C3126 100%);
+  color:#E8E2D3;display:flex;flex-direction:column;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.sidebar::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 300px at 110% 0%,rgba(180,112,58,.16),transparent 70%);
+}
+.brand{padding:26px 22px 18px;position:relative;z-index:1}
+.brand svg{width:100%;height:auto;display:block;color:#EFE7D4}
+.brand-sub{
+  margin-top:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(232,226,211,.5);border-top:1px solid rgba(255,255,255,.1);padding-top:12px;
+  display:flex;justify-content:space-between;gap:8px;
+}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 12px;position:relative;z-index:1}
+.nav::-webkit-scrollbar{width:5px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:3px}
+.nav a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:9px 11px;border-radius:4px;color:rgba(232,226,211,.72);
+  text-decoration:none;font-size:13.5px;line-height:1.4;
+  border-left:2px solid transparent;transition:.18s;
+}
+.nav a b{
+  font-family:var(--num);font-size:11px;letter-spacing:.05em;
+  color:rgba(180,112,58,.75);font-weight:600;min-width:16px;
+}
+.nav a:hover{background:rgba(255,255,255,.055);color:#fff}
+.nav a.on{background:rgba(255,255,255,.09);color:#FFFDF8;border-left-color:var(--copper)}
+.nav a.on b{color:var(--copper)}
+.sb-foot{
+  padding:14px 22px 20px;font-size:11px;color:rgba(232,226,211,.42);
+  border-top:1px solid rgba(255,255,255,.09);position:relative;z-index:1;line-height:1.6;
+}
+
+.main{margin-left:var(--sb);padding:0 0 80px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,52px)}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 36px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--copper)}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.2vw,46px);
+  line-height:1.22;margin:0 0 16px;letter-spacing:.01em;color:var(--green);
+}
+h1 em{font-style:normal;color:var(--copper)}
+.lede{font-size:15.5px;color:#5A655C;max-width:72ch;margin:0 0 26px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12.5px;color:#77816F;border-top:1px solid var(--line);padding-top:18px}
+.meta-row span{display:flex;gap:7px;align-items:center}
+.meta-row i{font-style:normal;color:var(--copper);font-family:var(--num);font-size:10px;letter-spacing:.1em}
+
+/* ---------- section ---------- */
+section{padding:44px 0 8px;scroll-margin-top:24px}
+.s-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}
+.s-no{
+  font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:.1em;
+  color:var(--copper);border:1px solid var(--copper-l);background:#fff;
+  border-radius:3px;padding:3px 8px;margin-top:9px;flex:0 0 auto;
+}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,29px);margin:0;color:var(--green);line-height:1.35}
+.s-desc{color:#6B7568;font-size:14px;margin:0 0 24px 0;max-width:80ch}
+h3{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--green2);margin:30px 0 12px;letter-spacing:.01em}
+h4{font-size:14px;font-weight:600;margin:20px 0 8px;color:var(--green2);letter-spacing:.02em}
+p{margin:0 0 12px}
+
+/* ---------- cards & grids ---------- */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:22px 24px;box-shadow:var(--shadow);min-width:0;
+}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* box type cards */
+.box-card{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.box-card .tag{
+  position:absolute;top:0;right:0;font-family:var(--num);font-size:10.5px;letter-spacing:.12em;
+  padding:4px 10px;color:#fff;background:var(--green);
+}
+.box-card.accent .tag{background:var(--copper)}
+.box-card.warm .tag{background:#6D5236}
+.box-svg{
+  height:96px;display:flex;align-items:center;justify-content:center;
+  background:#FBF7EE;border:1px dashed var(--line);border-radius:5px;margin-bottom:14px;
+}
+.box-svg svg{width:112px;height:78px;display:block}
+.box-card h3{margin:0 0 2px;font-size:19px}
+.box-card .en{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+.box-card p.desc{font-size:13px;color:#556054;margin:0 0 12px;line-height:1.65}
+.box-card ul{list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:#4F5A50}
+.box-card ul li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line2)}
+.box-card ul li span:first-child{color:#8A9385;flex:0 0 auto}
+.box-card ul li b{font-weight:600;font-size:12.5px;color:var(--green);text-align:right}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:100px;background:var(--cream);border:1px solid var(--line);color:#5A655C}
+.pill.gold{background:#FDF4E7;border-color:var(--copper-l);color:var(--copper);font-weight:600}
+.pill.red{background:#FCF1EE;border-color:#E4BCB2;color:var(--red);font-weight:600}
+
+/* callouts */
+.note{
+  border-left:3px solid var(--green3);background:#F4F7F2;padding:14px 18px;
+  border-radius:0 5px 5px 0;font-size:13.5px;color:#4C574D;margin:18px 0;
+}
+.note b{color:var(--green)}
+.note.warn{border-left-color:var(--copper);background:#FDF6EC}
+.note.warn b{color:var(--copper)}
+.note.alert{border-left-color:var(--red);background:#FCF1EE}
+.note.alert b{color:var(--red)}
+.note p:last-child{margin-bottom:0}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+thead th{
+  background:#F1EDE0;font-weight:600;font-size:12px;color:#5F6A5E;
+  letter-spacing:.04em;border-bottom:1px solid var(--line);
+}
+tbody tr{background:var(--paper);transition:background .15s}
+tbody tr:hover{background:#FBF7EC}
+tbody td:first-child{font-weight:600;color:var(--green);white-space:nowrap}
+
+/* craft badges grid */
+.craft-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:17px 18px;box-shadow:var(--shadow);min-width:0;
+}
+.craft-card .code{font-family:var(--num);font-size:11px;letter-spacing:.12em;color:var(--copper);font-weight:600;margin-bottom:5px;display:block}
+.craft-card b{display:block;font-size:15px;color:var(--green);margin-bottom:5px}
+.craft-card p{font-size:13px;color:#5A655C;margin:0;line-height:1.65}
+
+/* steps flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.step{
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:18px 16px;box-shadow:var(--shadow);position:relative;min-width:0;
+}
+.step .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:var(--green);color:#F3EEE1;
+  font-family:var(--num);font-size:13px;font-weight:600;margin-bottom:10px;
+}
+.step.accent .num{background:var(--copper)}
+.step b{display:block;font-size:14.5px;color:var(--green);margin-bottom:5px}
+.step p{font-size:12.5px;color:#5F6A5E;margin:0;line-height:1.6}
+
+/* rules */
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;min-width:0;box-shadow:var(--shadow)}
+.rule .ic{font-family:var(--num);font-size:11px;letter-spacing:.1em;color:var(--copper);margin-bottom:8px;display:block;font-weight:600}
+.rule b{display:block;font-size:15px;color:var(--green);margin-bottom:5px}
+.rule p{font-size:13px;color:#5F6A5E;margin:0;line-height:1.65}
+.rule .big-n{font-family:var(--num);font-size:30px;color:var(--green);line-height:1.1;margin-bottom:6px;font-weight:600}
+.rule.danger{border-color:#E4BCB2;background:#FFF9F7}
+.rule.danger .ic,.rule.danger b,.rule.danger .big-n{color:var(--red)}
+
+/* checklist */
+.chk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.chk-item{
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px;
+  display:flex;gap:11px;align-items:flex-start;cursor:pointer;transition:.16s;
+  box-shadow:var(--shadow);min-width:0;
+}
+.chk-item:hover{border-color:var(--copper)}
+.chk-item.done{background:#F3F8F1;border-color:#84A88B}
+.chk-box{
+  width:20px;height:20px;border-radius:4px;border:1.5px solid var(--sage);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:2px;
+  font-size:12px;color:#fff;background:#fff;transition:.15s;
+}
+.chk-item.done .chk-box{background:var(--green);border-color:var(--green)}
+.chk-body b{display:block;font-size:14px;color:var(--green);margin-bottom:3px}
+.chk-body p{font-size:12.5px;color:#5F6A5E;margin:0;line-height:1.55}
+.chk-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;font-size:13px;color:#5F6A5E;
+}
+.chk-progress{font-family:var(--num);font-weight:600;color:var(--green)}
+
+/* spec builder (calculator-style workbench) */
+.calc{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:0;border:1px solid var(--line);
+  border-radius:8px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow);
+}
+.calc > *{min-width:0}
+.calc-form{padding:24px 26px}
+.calc-out{background:linear-gradient(165deg,#1E3327,#223C2A 60%,#1A2C21);color:#EFE8D8;padding:24px 26px;display:flex;flex-direction:column}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8A9385;margin-bottom:6px;font-weight:600}
+select,input[type=number],input[type=text]{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:4px;
+  background:#fff;font-family:var(--sans);font-size:14px;color:var(--ink);
+  transition:.15s;
+}
+select:focus,input:focus{outline:none;border-color:var(--green3);box-shadow:0 0 0 3px rgba(61,106,82,.13)}
+.dim-row{display:grid;grid-template-columns:repeat(3,1fr) 74px;gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex-wrap:wrap}
+.seg button{
+  flex:1 1 auto;padding:8px 8px;border:0;background:#fff;cursor:pointer;font-family:var(--sans);
+  font-size:12.5px;color:#6B7568;transition:.15s;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);
+}
+.seg button.on{background:var(--green);color:#F3EEE1;font-weight:600}
+.seg button:hover:not(.on){background:#F7F3E8}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:6px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;
+  font-size:12.5px;color:#5A655C;cursor:pointer;transition:.14s;user-select:none;
+}
+.chip:hover{border-color:var(--copper);color:var(--copper)}
+.chip.on{background:var(--green);border-color:var(--green);color:#F3EEE1;font-weight:600}
+.qty-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qty-presets button{
+  padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;
+  font-family:var(--num);font-size:12px;color:#5A655C;cursor:pointer;transition:.14s;
+}
+.qty-presets button:hover{border-color:var(--copper);color:var(--copper)}
+.qty-presets button.on{background:var(--copper);border-color:var(--copper);color:#fff}
+
+.calc-out .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,232,216,.55);margin-bottom:4px}
+.ready-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:4px;
+  font-size:13px;font-weight:600;margin-bottom:14px;width:fit-content;
+}
+.ready-badge.ok{background:rgba(127,162,135,.22);color:#BEE5C7;border:1px solid rgba(169,211,180,.35)}
+.ready-badge.warn{background:rgba(180,112,58,.26);color:#F4CFA3;border:1px solid rgba(239,217,190,.35)}
+.orow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.orow:last-of-type{border-bottom:0}
+.orow span:first-child{color:rgba(239,232,216,.62);flex:0 0 auto}
+.orow b{font-weight:600;color:#F7F1E1;text-align:right;word-break:break-word}
+.out-alert{
+  margin-top:12px;padding:10px 12px;border-radius:5px;
+  background:rgba(163,59,42,.34);border:1px solid rgba(255,198,184,.48);
+  font-size:12px;line-height:1.6;color:#FFE2D9;
+}
+.out-tip{
+  margin-top:10px;padding:10px 12px;border-radius:5px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(239,217,190,.22);
+  font-size:12px;line-height:1.6;color:#EDE3CC;
+}
+.preview-tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ptab{
+  padding:6px 12px;border-radius:4px;border:1px solid rgba(255,255,255,.24);
+  background:transparent;color:#EFE8D8;font-size:12px;cursor:pointer;transition:.15s;
+}
+.ptab.on{background:rgba(255,255,255,.16);border-color:var(--copper-l);color:#fff;font-weight:600}
+.preview-box{
+  margin-top:10px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;padding:12px 13px;font-family:"Consolas","SFMono-Regular",Menlo,monospace;
+  font-size:12px;line-height:1.65;color:#F3EEE1;white-space:pre-wrap;max-height:240px;overflow-y:auto;
+}
+.calc-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-copy{
+  padding:8px 14px;border-radius:4px;border:1px solid var(--copper-l);
+  background:var(--copper);color:#fff;font-family:var(--sans);font-size:12.5px;
+  font-weight:600;cursor:pointer;transition:.15s;
+}
+.btn-copy:hover{background:#9E5F2E}
+.btn-ghost{
+  padding:8px 12px;border-radius:4px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#EFE8D8;font-family:var(--sans);font-size:12px;cursor:pointer;transition:.15s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* quiz */
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:24px 26px;box-shadow:var(--shadow)}
+.q{border-bottom:1px solid var(--line2);padding:16px 0}
+.q:last-of-type{border-bottom:0}
+.q .t{font-size:14.5px;font-weight:600;color:var(--green);margin-bottom:10px;display:flex;gap:9px}
+.q .t i{font-style:normal;font-family:var(--num);color:var(--copper);font-size:11px;letter-spacing:.1em;padding-top:3px}
+.opts{display:grid;gap:7px}
+.opt{
+  text-align:left;padding:9px 13px;border:1px solid var(--line);border-radius:4px;background:#fff;
+  cursor:pointer;font-family:var(--sans);font-size:13.5px;color:#4F5A50;transition:.14s;
+}
+.opt:hover{border-color:var(--sage);background:#FAF7EE}
+.opt.right{background:#EAF2E9;border-color:#7FA287;color:#22422C;font-weight:600}
+.opt.wrong{background:#FBF0ED;border-color:#CFA498;color:#8E3A27}
+.opt:disabled{cursor:default}
+.explain{font-size:12.5px;color:#7B8478;margin-top:8px;padding-left:2px;display:none;line-height:1.6}
+.explain.show{display:block}
+.score{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.score .v{font-family:var(--num);font-size:32px;color:var(--green);line-height:1}
+.score .t{font-size:13px;color:#7B8478}
+.score button{
+  margin-left:auto;padding:8px 18px;border:1px solid var(--green);background:transparent;
+  border-radius:4px;color:var(--green);font-family:var(--sans);font-size:13px;cursor:pointer;transition:.15s;
+}
+.score button:hover{background:var(--green);color:#F7F1E1}
+
+/* toast */
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:120;background:var(--green);color:#fff;
+  padding:10px 16px;border-radius:5px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:none}
+
+/* footer */
+.foot{
+  margin-top:64px;border-top:1px solid var(--line);padding-top:26px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.foot .lg{width:118px}
+.foot .lg svg{width:100%;height:auto;display:block;color:var(--green);opacity:.5}
+.foot .tx{font-size:12px;color:#9AA392;line-height:1.7;text-align:right}
+
+/* responsive */
+.menubtn{
+  display:none;position:fixed;left:14px;top:14px;z-index:60;width:42px;height:42px;
+  border-radius:5px;background:var(--green);color:#F3EEE1;border:0;cursor:pointer;
+  align-items:center;justify-content:center;font-size:17px;box-shadow:var(--shadow);
+}
+@media (max-width:1040px){
+  .g4,.flow{grid-template-columns:repeat(2,1fr)}
+  .chk-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  :root{--sb:0px}
+  .sidebar{transform:translateX(-100%);transition:transform .25s;width:250px}
+  .sidebar.open{transform:none}
+  .main{margin-left:0}
+  .hero{padding-top:72px}
+  .menubtn{display:flex}
+}
+@media (max-width:820px){
+  .g2,.g3,.calc,.rule-grid,.chk-grid{grid-template-columns:1fr}
+  .calc-form,.calc-out{padding:20px 18px}
+  .dim-row{grid-template-columns:repeat(2,1fr)}
+  .foot{flex-direction:column;align-items:flex-start}
+  .foot .tx{text-align:left}
+}
+@media (max-width:520px){
+  .flow{grid-template-columns:1fr}
+}
+@media print{
+  .sidebar,.menubtn,.toast,.calc-actions{display:none}
+  .main{margin:0}
+  body{background:#fff;font-size:11pt}
+  .card,.tbl-wrap,.calc,.quiz,.chk-item,.step,.rule{box-shadow:none;break-inside:avoid}
+  section{break-inside:avoid;padding:20px 0 0}
+}
+</style>
+</head>
+<body>
+<button class="menubtn" aria-label="打开导航菜单" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<aside class="sidebar">
+  <div class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="97.477 169.836 371.026 226.417"><g>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M0 566.929H566.929V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="&#x56FE;&#x5C42; 1">
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M126.254 182.185H153.142V183.12599H126.254Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M183.572 182.185H210.46V183.12599H183.572Z" fill="currentColor"/>
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,249.3657,373.7582)" d="M0 0C-1.256-.071-2.198-.209-2.826-.419L-3.663 .523 9.938 .732 11.194 2.093 13.601 .627 13.811 .523C13.811 .453 13.74 .382 13.601 .313L12.973-.523 12.869-6.068 13.811-7.219C14.02-7.36 13.983-7.499 13.706-7.638L10.462-7.533-.628-7.743C-1.815-7.813-2.757-7.918-3.454-8.057L-4.291-7.219 10.043-7.01V-3.557L1.465-3.662C.487-3.732-.455-3.837-1.36-3.976L-2.198-3.139 10.043-3.034 10.148 0 10.043 .104ZM-.837-9.834C-.769-9.696-.665-9.662-.523-9.73-.455-9.73-.419-9.8-.419-9.939-.209-12.382-.56-14.3-1.465-15.694-2.093-16.322-2.896-16.497-3.872-16.218-4.5-15.869-4.5-15.38-3.872-14.752-2.268-13.638-1.256-11.998-.837-9.834M12.136-8.685 14.125-10.462C14.263-10.671 14.229-10.847 14.02-10.985 13.46-11.195 12.414-11.684 10.88-12.451 9.555-13.079 8.509-13.567 7.742-13.916 9.625-16.287 12.973-18.241 17.786-19.774 17.995-19.845 17.959-19.947 17.681-20.088 16.564-20.088 15.485-20.75 14.438-22.077 9.137-19.636 6.241-15.904 5.754-10.881 5.335-16.949 .837-20.821-7.743-22.495-7.884-22.495-7.952-22.459-7.952-22.391-7.952-22.32-7.918-22.25-7.847-22.181-.314-20.366 3.486-16.218 3.557-9.73V-7.847L6.382-8.999 5.859-9.73V-9.834C6.207-11.299 6.764-12.555 7.533-13.602 9.275-12.068 10.81-10.428 12.136-8.685" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,318.2964,386.3133)" d="M0 0C2.302-1.117 3.453-2.059 3.453-2.825 3.313-3.663 2.755-4.255 1.779-4.603 1.29-4.674 1.01-4.464 .942-3.976 .801-2.302 .419-1.046-.209-.209-.28 0-.209 .068 0 0M-5.44 11.404C-6.487 11.404-7.428 11.333-8.266 11.195L-9.103 11.927 1.256 12.136 2.721 13.497 4.394 11.927C4.534 11.786 4.499 11.718 4.29 11.718L-3.033 11.508-1.151 10.881C-1.082 10.881-1.012 10.845-.941 10.776-1.012 10.707-1.082 10.636-1.151 10.567L-1.255 10.462C-1.326 10.322-1.431 10.008-1.569 9.521V3.348L.628 3.452 1.988 4.812 3.663 3.243C3.801 3.034 3.767 2.93 3.558 2.93L-1.569 2.825V-7.638H2.826L4.08-6.277 5.964-7.847C6.103-8.056 6.068-8.161 5.859-8.161L-6.696-8.37C-7.882-8.37-8.824-8.475-9.521-8.684L-10.357-7.743H-3.871V2.721H-4.185C-4.394 2.721-4.673 2.685-5.021 2.616-5.929 2.616-6.591 2.545-7.01 2.407L-7.742 3.243-3.871 3.348V7.219L-3.975 11.404ZM-15.903 5.545C-16.043 5.475-16.148 5.509-16.217 5.649-16.217 5.789-16.148 5.893-16.008 5.963L-11.613 6.173-10.462 7.429-8.998 6.068C-8.998 5.927-9.033 5.859-9.103 5.859L-12.136 5.649V1.151H-10.88L-9.626 2.407-8.056 1.046C-8.056 .905-8.091 .837-8.161 .837L-12.241 .628-12.346-6.382-7.952-4.708C-7.674-4.64-7.638-4.708-7.847-4.917L-12.66-8.056C-12.939-8.266-13.392-8.58-14.02-8.998-14.438-9.276-14.752-9.485-14.961-9.626H-15.066C-15.206-9.765-15.311-9.765-15.38-9.626L-16.531-7.743C-16.671-7.602-16.636-7.533-16.427-7.533-16.287-7.463-16.008-7.392-15.589-7.324-15.032-7.255-14.613-7.151-14.333-7.01V.418C-15.032 .418-15.834 .348-16.739 .209-17.019 .139-17.229 .104-17.367 .104L-18.1 .837-14.333 1.046-14.438 5.545ZM-15.066 15.066-12.555 14.229C-12.416 14.088-12.416 13.95-12.555 13.811L-12.869 13.392C-13.219 12.484-13.601 11.543-14.02 10.567L-10.88 10.776-9.73 11.927-8.266 10.567C-8.126 10.427-8.161 10.357-8.37 10.357L-14.229 10.043C-15.834 7.115-17.613 4.185-19.565 1.256-19.706 1.115-19.774 1.185-19.774 1.465-17.613 4.742-16.043 9.276-15.066 15.066" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M355.527 183.127H382.41603V182.186H355.527Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M412.845 183.127H439.734V182.186H412.845Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,108.0396,347.06245)" d="M0 0C.733 0 1.324 .224 1.772 .671 2.22 1.119 2.444 1.709 2.444 2.443V25.252C2.444 25.984 2.22 26.575 1.772 27.023 1.324 27.471 .733 27.695 0 27.695V28.103H7.332V27.695C6.599 27.695 6.008 27.471 5.561 27.023 5.112 26.575 4.888 25.984 4.888 25.252V2.443C4.888 1.709 5.112 1.119 5.561 .671 6.008 .224 6.599 0 7.332 0H13.441C14.908 0 16.122 .448 17.086 1.343 18.05 2.24 18.736 3.421 19.143 4.886H19.55L18.736-.408H0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,172.3921,347.06245)" d="M0 0C.733 0 1.324 .224 1.772 .671 2.22 1.119 2.444 1.709 2.444 2.443V25.252C2.444 25.984 2.22 26.575 1.772 27.023 1.324 27.471 .733 27.695 0 27.695V28.103H7.332V27.695C6.599 27.695 6.008 27.471 5.561 27.023 5.112 26.575 4.888 25.984 4.888 25.252V2.443C4.888 1.709 5.112 1.119 5.561 .671 6.008 .224 6.599 0 7.332 0V-.408H0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,224.1191,318.95933)" d="M0 0H4.073L23.624-24.356V-2.851C23.624-2.119 23.399-1.528 22.952-1.08 22.503-.632 21.913-.408 21.179-.408V0H26.475V-.408C25.741-.408 25.15-.632 24.703-1.08 24.255-1.528 24.031-2.119 24.031-2.851V-28.511H23.624L4.073-4.154V-25.66C4.073-26.394 4.298-26.984 4.745-27.432 5.193-27.879 5.784-28.103 6.517-28.103V-28.511H1.222V-28.103C1.955-28.103 2.546-27.879 2.995-27.432 3.442-26.984 3.666-26.394 3.666-25.66V-3.625L1.874-1.425C1.656-1.127 1.385-.882 1.059-.693 .734-.503 .38-.408 0-.408Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,294.9888,333.2152)" d="M0 0C0 2.119 .386 4.073 1.161 5.865 1.934 7.657 2.986 9.205 4.316 10.509 5.646 11.812 7.201 12.831 8.98 13.563 10.758 14.296 12.652 14.663 14.663 14.663 15.421 14.663 16.231 14.608 17.084 14.5 17.94 14.391 18.782 14.228 19.611 14.012 20.439 13.794 21.239 13.536 22.014 13.238 22.787 12.938 23.458 12.586 24.03 12.179L25.251 6.558H24.845C24.654 7.291 24.43 7.996 24.171 8.676 23.915 9.354 23.608 9.979 23.255 10.549 22.903 11.12 22.474 11.614 21.973 12.036 21.469 12.457 20.866 12.775 20.16 12.993 19.808 13.101 19.393 13.204 18.918 13.299 18.442 13.393 17.955 13.482 17.452 13.563 16.95 13.645 16.455 13.712 15.966 13.767 15.477 13.821 15.042 13.848 14.663 13.848 12.978 13.848 11.403 13.502 9.938 12.81 8.471 12.118 7.201 11.16 6.129 9.938 5.056 8.716 4.208 7.256 3.583 5.56 2.959 3.862 2.646 2.009 2.646 0 2.646-2.01 2.959-3.864 3.583-5.559 4.208-7.258 5.056-8.716 6.129-9.937 7.201-11.16 8.471-12.117 9.938-12.809 11.403-13.501 12.978-13.847 14.663-13.847 15.504-13.847 16.345-13.808 17.186-13.725 18.027-13.644 18.823-13.501 19.569-13.298 20.317-13.095 21.009-12.817 21.647-12.463 22.286-12.111 22.82-11.663 23.255-11.118V-2.852C23.255-2.118 23.032-1.527 22.584-1.079 22.137-.631 21.546-.407 20.812-.407V0H28.144V-.407C27.41-.407 26.819-.631 26.372-1.079 25.924-1.527 25.701-2.118 25.701-2.852V-11.282C24.94-11.935 24.118-12.471 23.235-12.892 22.352-13.313 21.436-13.659 20.487-13.93 19.536-14.201 18.564-14.39 17.574-14.5 16.583-14.607 15.611-14.664 14.663-14.664 12.652-14.664 10.758-14.297 8.98-13.563 7.201-12.83 5.646-11.812 4.316-10.509 2.986-9.206 1.934-7.658 1.161-5.865 .386-4.073 0-2.118 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,363.4556,319.36753)" d="M0 0V.408H7.901V0C7.167 0 6.741-.156 6.619-.468 6.496-.78 6.625-1.249 7.004-1.873L14.051-13.399 21.096-1.873C21.478-1.249 21.612-.78 21.504-.468 21.395-.156 20.974 0 20.243 0V.408H25.659V0C24.926 0 24.171-.156 23.398-.468 22.625-.78 22.047-1.249 21.668-1.873L14.337-13.848V-25.251C14.337-25.985 14.561-26.576 15.008-27.023 15.456-27.471 16.047-27.695 16.78-27.695V-28.103H9.449V-27.695C10.183-27.695 10.773-27.471 11.221-27.023 11.668-26.576 11.892-25.985 11.892-25.251V-14.744L4.033-1.873C3.651-1.249 3.067-.78 2.279-.468 1.492-.156 .731 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,440.0269,319.0008)" d="M0 0V-.407C-.734-.407-1.324-.631-1.772-1.08-2.219-1.527-2.443-2.118-2.443-2.851V-17.879C-2.443-19.591-2.213-21.058-1.751-22.278-1.289-23.5-.666-24.491 .122-25.251 .91-26.012 1.833-26.569 2.893-26.922 3.951-27.276 5.091-27.452 6.313-27.452 7.536-27.452 8.676-27.276 9.735-26.922 10.793-26.569 11.716-26.012 12.505-25.251 13.292-24.491 13.916-23.5 14.378-22.278 14.838-21.058 15.07-19.591 15.07-17.879V-2.851C15.07-2.118 14.847-1.527 14.399-1.08 13.949-.631 13.359-.407 12.627-.407V0H17.921V-.407C17.188-.407 16.598-.631 16.15-1.08 15.702-1.527 15.479-2.118 15.479-2.851V-17.879C15.479-19.781 15.213-21.422 14.683-22.809 14.154-24.193 13.427-25.333 12.505-26.229 11.581-27.125 10.501-27.792 9.266-28.225 8.031-28.66 6.708-28.878 5.296-28.878 3.883-28.878 2.559-28.66 1.324-28.225 .089-27.792-.991-27.125-1.915-26.229-2.837-25.333-3.564-24.193-4.093-22.809-4.623-21.422-4.888-19.781-4.888-17.879V-2.851C-4.888-2.118-5.112-1.527-5.56-1.08-6.007-.631-6.598-.407-7.332-.407V0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,265.3032,177.70453)" d="M0 0C-2.39-.057-5.093-1.764-8.108-5.121-11.238-8.535-13.6-12.518-15.192-17.07-17.582-23.897-19.062-31.779-19.631-40.712-19.746-42.135-19.801-44.553-19.801-47.966-14.567-44.041-10.242-40.229-6.828-36.529-2.048-31.295 1.28-25.833 3.158-20.143 4.296-16.785 4.835-12.973 4.779-8.706 4.723-6.373 4.409-4.495 3.841-3.072 3.271-1.536 2.418-.569 1.28-.17 .882-.057 .455 0 0 0M8.535-52.234C7.624-55.08 5.96-58.479 3.542-62.434 1.123-66.389-1.537-69.816-4.438-72.718-8.479-76.871-12.29-78.919-15.875-78.863-18.606-78.863-20.996-77.711-23.044-75.407-25.093-73.103-26.714-69.874-27.909-65.72-28.82-62.704-29.488-59.36-29.915-55.69-30.342-52.021-30.483-48.137-30.342-44.041-30.199-39.944-29.772-35.861-29.062-31.792-28.351-27.725-27.213-23.785-25.647-19.972-24.083-16.161-22.191-12.746-19.972-9.73-17.752-6.714-14.965-4.153-11.607-2.048-8.251 .056-4.495 1.422-.341 2.048H-.085C.654 2.048 1.336 1.963 1.963 1.793 3.727 1.223 5.006-.143 5.804-2.304 6.429-3.956 6.771-6.06 6.829-8.62 6.884-13.173 6.316-17.24 5.121-20.825 3.129-26.799-.341-32.49-5.292-37.896-9.047-41.992-13.884-46.204-19.801-50.527-19.746-53.941-19.631-56.986-19.46-59.66-18.834-68.366-16.359-72.633-12.034-72.462-8.62-72.292-4.865-69.646-.768-64.525 2.531-60.372 4.779-56.161 5.975-51.893 6.146-51.209 6.743-50.983 7.767-51.209 8.393-51.38 8.648-51.722 8.535-52.234" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,278.3618,268.2611)" d="M0 0C0-.056-.029-.113-.085-.171-1.054-4.381-1.28-8.122-.768-11.395-.256-14.666 .854-17.497 2.561-19.886 3.869-21.594 5.292-22.646 6.829-23.044 8.364-23.442 9.872-23.258 11.352-22.49 12.831-21.721 14.239-20.612 15.577-19.161 16.913-17.71 18.123-15.96 19.204-13.912 21.936-8.791 23.741-2.531 24.624 4.865 25.505 12.263 25.235 19.802 23.813 27.483 19.204 24.183 15.249 20.939 11.949 17.752 5.576 11.665 1.592 5.748 0 0M-1.877 .768C-.171 6.8 3.954 12.973 10.499 19.289 14.026 22.646 18.293 26.088 23.301 29.617 22.048 34.794 20.228 39.375 17.839 43.358 17.099 37.156 15.534 31.607 13.145 26.715 11.664 23.812 10.029 21.451 8.237 19.631 6.444 17.809 4.723 16.7 3.073 16.302 .967 15.846-.883 15.889-2.475 16.43-4.068 16.97-5.32 17.881-6.231 19.161-7.141 20.442-7.809 21.905-8.236 23.557-8.663 25.207-8.847 26.971-8.791 28.849-8.676 31.864-8.308 34.994-7.682 38.237-7.056 41.48-6.288 44.211-5.376 46.431-5.093 47.227-4.31 47.696-3.03 47.839-1.749 47.981-.597 47.754 .427 47.156 1.451 46.559 1.821 45.776 1.537 44.809 .967 43.158 .398 41.054-.171 38.493-.74 35.933-1.237 33.116-1.664 30.043-2.091 26.971-2.105 24.31-1.707 22.063-1.31 19.814-.427 18.549 .939 18.265 1.451 18.208 2.02 18.235 2.646 18.35 4.012 18.635 5.463 19.601 6.999 21.252 8.535 22.902 9.957 25.036 11.266 27.653 13.883 32.945 15.449 39.062 15.961 46.004 16.074 47.028 16.529 47.967 17.326 48.82 18.123 49.674 19.019 50.299 20.015 50.698 21.01 51.096 22.034 51.224 23.088 51.082 24.14 50.939 24.893 50.442 25.35 49.589 27.682 45.718 29.531 40.768 30.897 34.738 33.172 36.159 35.62 37.64 38.237 39.176 38.805 39.517 39.275 39.39 39.646 38.792 40.015 38.194 39.887 37.725 39.261 37.384 36.473 35.732 33.827 34.111 31.324 32.519 32.233 27.682 32.746 22.661 32.86 17.454 32.974 12.248 32.647 7.126 31.879 2.091 31.11-2.944 29.929-7.511 28.336-11.608 26.743-15.705 24.581-19.131 21.85-21.892 19.119-24.652 15.988-26.288 12.461-26.8 10.298-27.141 8.165-26.771 6.06-25.69 4.068-24.667 2.333-23.129 .854-21.081-1.024-18.407-2.248-15.278-2.816-11.693-3.386-8.108-3.102-4.011-1.963 .597-1.963 .655-1.935 .712-1.877 .768" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,197.5015,244.25183)" d="M0 0C-5.99 0-11.978 .897-17.697 2.724-25.399 5.185-32.517 9.224-39.401 13.13-41.373 14.25-43.345 15.369-45.331 16.453-53.521 20.92-63.292 25.492-73.664 25.53H-73.771C-84.37 25.53-94.112 19.855-97.487 11.705-97.747 11.078-98.461 10.775-99.097 11.038-99.725 11.298-100.024 12.019-99.764 12.648-95.353 23.298-83.511 27.965-73.654 27.994-62.733 27.954-52.612 23.23-44.15 18.615-42.153 17.525-40.169 16.399-38.184 15.273-31.411 11.429-24.406 7.454-16.948 5.071-1.577 .162 15.813 2.259 29.574 10.679 30.157 11.033 30.913 10.851 31.268 10.271 31.623 9.691 31.44 8.933 30.86 8.578 21.618 2.922 10.807 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,410.0347,247.97641)" d="M0 0C-6.741 0-13.487 .721-20.103 2.195-27.637 3.874-35 6.499-42.119 9.038-45.936 10.398-49.882 11.806-53.795 13.045-62.454 15.786-75.419 19.153-87.925 16.731-88.594 16.605-89.239 17.039-89.369 17.707-89.498 18.375-89.062 19.021-88.393 19.15-75.333 21.678-61.967 18.217-53.051 15.393-49.096 14.141-45.128 12.727-41.292 11.358-34.242 8.845-26.953 6.245-19.567 4.6 6.67-1.245 35.039 5.062 56.325 21.468 56.865 21.884 57.637 21.783 58.053 21.245 58.468 20.706 58.369 19.932 57.83 19.516 41.338 6.808 20.704 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,303.7153,232.02622)" d="M0 0C1.939-.363 3.878-.717 5.819-1.018 4.497 1.09 7.722 12.884 7.374 13.511 6.159 15.702 5.502 18.062 5.698 20.599 7.76 23.234 11.481 26.868 11.939 27.15 16.154 29.757 22.386 30.239 27.821 28.364L28.544 28.113C30.504 27.428 32.534 26.715 34.707 26.715H34.75L34.74 28.652H34.707C32.862 28.652 31.074 29.276 29.184 29.941L28.45 30.197C22.489 32.243 15.606 31.689 10.919 28.794 10.699 28.658 10.35 28.429 9.924 28.142 11.038 29.727 12.355 31.222 13.666 32.682L14.538 33.655C15.888 35.172 17.246 36.86 18.408 38.684L18.405 38.474H18.634C23.307 38.474 27.87 40.596 30.884 44.177L29.406 45.424C26.922 42.472 23.235 40.711 19.403 40.492 20.258 42.142 20.959 43.873 21.216 45.754 21.398 47.092 21.335 48.407 21.181 49.695L20.798 51.96C20.297 54.076 19.541 56.001 18.866 57.518L17.099 56.734C17.824 55.102 18.619 52.961 19.058 50.667 16.886 49.341 14.347 48.606 11.812 48.774L11.676 46.846C11.992 46.823 12.306 46.813 12.62 46.813 14.972 46.813 17.276 47.475 19.345 48.58 19.397 47.731 19.416 46.874 19.298 46.019 18.717 41.758 15.835 38.025 13.092 34.94L12.228 33.972C10.247 31.768 6.887 28.864 4.875 25.904 4.938 26.605 4.999 27.309 5.045 28.034 5.552 29.278 6.172 30.498 6.892 31.746 7.688 33.131 8.515 34.558 9.098 36.098 10.202 39.003 10.378 42.093 10.548 45.08L11.505 62.078 9.572 62.19 8.617 45.192C8.454 42.348 8.285 39.415 7.289 36.788 6.764 35.406 6.023 34.112 5.235 32.751 5.295 35.58 5.278 38.304 5.271 40.478 5.262 42.627 5.155 45.443 4.405 48.184 3.625 51.013 2.238 53.394 .398 55.066 .078 55.359-.283 55.602-.627 55.866-.612 55.87 1.062 56.39 1.701 57.721 2.342 59.057 1.69 60.702 1.69 60.702 1.69 60.702-.003 60.182-.644 58.846-1.28 57.519-.644 55.895-.635 55.872-.978 56.135-1.305 56.417-1.658 56.668-2.141 57.013-2.625 57.358-3.084 57.736-4.267 58.714-4.974 59.706-5.182 60.689L-7.076 60.292C-6.77 58.846-5.867 57.524-4.315 56.243-3.821 55.836-3.301 55.463-2.782 55.095-2.137 54.632-1.492 54.173-.904 53.635 .665 52.208 1.855 50.148 2.538 47.672 2.981 46.058 3.145 44.452 3.233 42.929 2.264 43.752 1.201 44.442 .648 44.607-.046 44.815-.731 44.885-1.395 44.956-1.721 44.994-2.047 45.027-2.366 45.08-4.785 45.48-7.031 47.058-8.225 49.199L-9.916 48.254C-8.417 45.57-5.713 43.671-2.678 43.17-2.321 43.114-1.961 43.071-1.601 43.033-.999 42.972-.426 42.91 .096 42.755 .757 42.557 2.958 40.754 3.309 40.057 3.258 35.354 2.035 29.32 .866 24.443-.872 28.489-3.157 33.124-4.947 35.994-5.451 36.801-5.971 37.595-6.49 38.389-7.953 40.628-9.464 42.939-10.482 45.4-11.366 47.545-12.583 51.688-10.796 55.369L-12.54 56.21C-14.652 51.854-13.28 47.106-12.273 44.663-11.184 42.031-9.621 39.642-8.111 37.331-7.598 36.547-7.085 35.762-6.589 34.974-4.727 31.986-3.197 28.801-1.854 25.541-4.367 27.676-7.135 29.455-10.204 30.688-10.37 30.754-10.539 30.798-10.707 30.862-10.735 31.003-10.792 31.136-10.826 31.276-10.401 31.214-9.138 31.099-8.17 31.789-7.001 32.624-6.786 34.326-6.786 34.326-6.786 34.326-8.465 34.675-9.635 33.841-10.473 33.243-10.811 32.217-10.941 31.673-11.547 33.828-12.729 35.785-13.948 37.676-14.316 38.252-14.687 38.829-15.037 39.405L-15.644 40.393C-16.627 41.98-17.555 43.477-18.056 45.146-18.552 46.804-18.611 49.109-17.286 50.616L-18.736 51.892C-20.307 50.111-20.744 47.379-19.908 44.588-19.333 42.674-18.294 40.997-17.288 39.372L-16.693 38.404C-16.334 37.809-15.953 37.218-15.573 36.627-14.487 34.943-13.451 33.317-12.876 31.612-13.399 31.784-13.926 31.989-14.441 32.153-16.249 32.729-18.115 33.32-19.827 34.123-21.8 35.049-25.251 37.133-26.22 40.671L-28.086 40.161C-26.912 35.871-22.922 33.438-20.649 32.375-18.821 31.516-16.894 30.901-15.03 30.311-14.396 30.108-13.765 29.866-13.124 29.652-16.683 29.255-20.275 29.168-23.837 29.475-24.663 29.545-25.459 29.635-26.097 29.975-26.647 30.273-27.019 30.797-26.995 31.245L-28.927 31.35C-28.991 30.145-28.242 28.935-27.014 28.27-26.047 27.754-24.994 27.627-24 27.546-22.412 27.41-20.82 27.343-19.225 27.343-16.58 27.343-13.932 27.528-11.309 27.9L-9.188 27.988C-6.627 26.761-4.221 25.257-2.123 23.318-1.499 22.737-.866 22.099-.464 21.353-.428 21.285-.423 21.216-.394 21.149 .018 19.516 .19 17.821 .079 16.06 .025 15.216-1.5 3.798-2.972 .824" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,304.7603,212.1752)" d="M0 0C.063 .01 .126 .019 .189 .029 .484-1.548 .778-3.125 1.104-4.871 .437-4.217-.181-1.16 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,330.3867,185.54431)" d="M0 0C.798 1.663-.014 3.711-.014 3.711-.014 3.711-2.121 3.063-2.918 1.401-3.716-.262-2.904-2.311-2.904-2.311-2.904-2.311-.798-1.663 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,331.7275,196.00772)" d="M0 0C0 0 1.947-1.032 3.688-.42 5.427 .191 6.301 2.214 6.301 2.214 6.301 2.214 4.354 3.246 2.614 2.634 .874 2.023 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,322.0654,199.94083)" d="M0 0C0 0 2.408 .262 3.614 1.891 4.821 3.52 4.37 5.9 4.37 5.9 4.37 5.9 1.962 5.638 .755 4.009-.452 2.38 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,321.4443,186.3446)" d="M0 0C0 0-1.68 .35-2.849-.484-4.018-1.318-4.234-3.021-4.234-3.021-4.234-3.021-2.554-3.371-1.385-2.536-.215-1.702 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,289.4932,177.15073)" d="M0 0C.752 1.746-.169 3.821-.169 3.821-.169 3.821-2.312 3.066-3.064 1.321-3.817-.425-2.895-2.5-2.895-2.5-2.895-2.5-.753-1.746 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,305.6982,185.35343)" d="M0 0C0 0-.553 2.815-2.598 4.073-4.642 5.332-7.404 4.558-7.404 4.558-7.404 4.558-6.851 1.743-4.807 .484-2.762-.774 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,306.625,196.6351)" d="M0 0C0 0-.421 2.143-1.978 3.1-3.534 4.059-5.636 3.469-5.636 3.469-5.636 3.469-5.215 1.327-3.659 .369-2.103-.589 0 0 0 0" fill="currentColor"/>
+</g>
+</g>
+</g></svg>
+    <div class="brand-sub"><span>纸盒产品培训工作台</span><span>v1.0</span></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#s1"><b>01</b>盒型认知图鉴</a>
+    <a href="#s2"><b>02</b>纸张材质与表面处理</a>
+    <a href="#s3"><b>03</b>Logo 工艺与内印加价</a>
+    <a href="#s4"><b>04</b>内衬·尺寸·刀模图与交期</a>
+    <a href="#s5"><b>05</b>报价前 9 项规格自检</a>
+    <a href="#s6"><b>06</b>询价规格单生成器</a>
+    <a href="#s7"><b>07</b>新人实战自测</a>
+  </nav>
+  <div class="sb-foot">
+    深圳灵钰包装 · 内部培训库<br>
+    定制纸盒概念与核价规格专用<br>
+    无固定价目表 · 按规格向工厂核价
+  </div>
+</aside>
+
+<main class="main">
+<div class="wrap">
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="eyebrow">LINGYU PACKAGING · CUSTOM PAPER BOX TRAINING</div>
+  <h1>纸盒产品<em>培训工作台</em></h1>
+  <p class="lede">纸盒属于<strong>高度定制类产品</strong>，没有统一固定价目表。外贸业务员拿到客户询盘后的核心任务，不是凭感觉报口头价，而是快速识别产品概念并<strong>把 9 项核心规格信息确认齐全</strong>，再同步给供应商核准价格与刀模图。本后台专用于新人学习纸盒基础认知、规格收集与标准询价流程。</p>
+  <div class="meta-row">
+    <span><i>POSITIONING</i>全定制产品 · 核心是确认规格再核价</span>
+    <span><i>ARTWORK</i>设计图须 AI / PDF 格式</span>
+    <span><i>DIELINE</i>可找供应商要空白刀模图（仅含尺寸）</span>
+    <span><i>LEAD TIME</i>&lt; 5,000 个参考交期 11~13 天</span>
+  </div>
+</header>
+
+<!-- ==================== 01 盒型 ==================== -->
+<section id="s1">
+  <div class="s-head"><span class="s-no">01</span><h2>常见盒型认知图鉴（Box Styles）</h2></div>
+  <p class="s-desc">确认纸盒询盘的第一步是定结构。不同盒型对应不同的纸张厚度、模切工艺与人工装盒成本，以下为外贸最常见的 5 大基础盒型（也支持按客户样品/结构图定制其他异形盒 etc）。</p>
+
+  <div class="grid g3">
+    <!-- 1 双插盒 -->
+    <div class="card box-card">
+      <span class="tag">01 · TUCK END</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#223C2A" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="34,26 84,26 84,70 34,70" fill="#F4EFE2"/>
+          <polygon points="34,26 48,16 98,16 84,26" fill="#E8DFC8"/>
+          <polygon points="84,26 98,16 98,60 84,70" fill="#DFD4BA"/>
+          <path d="M48,16 L52,8 L94,8 L98,16" stroke="#B4703A" stroke-dasharray="3 2"/>
+          <path d="M34,70 L40,77 L78,77 L84,70" stroke="#B4703A" stroke-dasharray="3 2"/>
+        </svg>
+      </div>
+      <h3>双插盒</h3>
+      <div class="en">Tuck End Box (STE / RTE)</div>
+      <p class="desc">上下两端均带插舌结构，折叠发货、省运费，最常用于美妆、护肤品、保健品、小日用品彩盒。</p>
+      <ul>
+        <li><span>常见材质</span><b>350gsm 白卡 / 特种纸</b></li>
+        <li><span>承重特点</span><b>轻中量产品（常规彩盒）</b></li>
+        <li><span>发运方式</span><b>平铺折叠发运，省体积</b></li>
+      </ul>
+      <div class="pills"><span class="pill gold">高频入门盒型</span><span class="pill">插口可选同向/反向</span></div>
+    </div>
+
+    <!-- 2 锁底盒 -->
+    <div class="card box-card">
+      <span class="tag">02 · LOCK BOTTOM</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#223C2A" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="34,24 84,24 84,68 34,68" fill="#F4EFE2"/>
+          <polygon points="34,24 48,14 98,14 84,24" fill="#E8DFC8"/>
+          <polygon points="84,24 98,14 98,58 84,68" fill="#DFD4BA"/>
+          <path d="M34,68 L58,76 L84,68 M48,68 L58,56 L70,68" stroke="#B4703A" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <h3>锁底盒（扣底盒）</h3>
+      <div class="en">Auto Lock / Crash Lock Bottom</div>
+      <p class="desc">底部采用互扣或粘胶自锁结构，比双插盒承重更强、底部不易漏底，适合玻璃瓶、精油、香水、食品罐。</p>
+      <ul>
+        <li><span>常见材质</span><b>350gsm 白卡 / 瓦楞裱卡</b></li>
+        <li><span>承重特点</span><b>底部加固，适合较重瓶装</b></li>
+        <li><span>报价注意</span><b>区分插底 vs 粘底（自动扣底）</b></li>
+      </ul>
+      <div class="pills"><span class="pill gold">重物优先</span><span class="pill">防漏底</span></div>
+    </div>
+
+    <!-- 3 飞机盒 -->
+    <div class="card box-card accent">
+      <span class="tag">03 · MAILER BOX</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#223C2A" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="22,42 86,42 98,30 34,30" fill="#E8DFC8"/>
+          <polygon points="22,42 86,42 86,68 22,68" fill="#F4EFE2"/>
+          <polygon points="86,42 98,30 98,56 86,68" fill="#DFD4BA"/>
+          <polygon points="34,30 98,30 90,12 26,12" fill="#FFFDF8" stroke="#B4703A"/>
+          <line x1="44" y1="42" x2="44" y2="50" stroke="#B4703A" stroke-width="2"/>
+          <line x1="66" y1="42" x2="66" y2="50" stroke="#B4703A" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>飞机盒</h3>
+      <div class="en">Corrugated Mailer Box</div>
+      <p class="desc">一体成型折叠邮寄盒，展开形状像飞机，抗压耐摔、无需胶带封口，电商快递、服装、订阅礼盒主力。</p>
+      <ul>
+        <li><span>常见材质</span><b>瓦楞纸（如 E 坑 / B 坑）</b></li>
+        <li><span>承重特点</span><b>抗压防摔，适合直接快递</b></li>
+        <li><span>报价注意</span><b>常有内外双面印需求（内印更贵）</b></li>
+      </ul>
+      <div class="pills"><span class="pill gold">电商爆款</span><span class="pill red">常问是否内印</span></div>
+    </div>
+
+    <!-- 4 硬盒 -->
+    <div class="card box-card warm">
+      <span class="tag">04 · RIGID BOX</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#223C2A" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="28,36 86,36 86,70 28,70" fill="#F4EFE2"/>
+          <polygon points="86,36 98,26 98,60 86,70" fill="#DFD4BA"/>
+          <polygon points="25,24 89,24 89,40 25,40" fill="#E8DFC8" stroke="#B4703A"/>
+          <polygon points="25,24 38,14 102,14 89,24" fill="#FDF6EC" stroke="#B4703A"/>
+          <polygon points="89,24 102,14 102,30 89,40" fill="#E3CEB4" stroke="#B4703A"/>
+        </svg>
+      </div>
+      <h3>硬盒（精装礼盒）</h3>
+      <div class="en">Rigid Gift Box (Lid &amp; Base / Magnetic)</div>
+      <p class="desc">灰板裱面纸工艺，挺度极高、高端有质感（如天地盖、书型磁吸盒），广泛用于珠宝、高端礼盒、3C、香薰。</p>
+      <ul>
+        <li><span>常见材质</span><b>灰板 + 白卡/特种纸/棉卡面纸</b></li>
+        <li><span>承重特点</span><b>不可平铺（除非折叠硬盒），运费偏高</b></li>
+        <li><span>报价注意</span><b>常搭配 EVA / 海绵 / 纸内衬</b></li>
+      </ul>
+      <div class="pills"><span class="pill gold">高端礼盒</span><span class="pill">体积重需留意</span></div>
+    </div>
+
+    <!-- 5 抽屉盒 -->
+    <div class="card box-card">
+      <span class="tag">05 · DRAWER BOX</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#223C2A" stroke-width="1.6" stroke-linejoin="round">
+          <polygon points="40,26 94,26 94,62 40,62" fill="#E8DFC8"/>
+          <polygon points="40,26 52,16 106,16 94,26" fill="#F4EFE2"/>
+          <polygon points="94,26 106,16 106,52 94,62" fill="#DFD4BA"/>
+          <polygon points="16,34 54,34 54,66 16,66" fill="#FFFDF8" stroke="#B4703A"/>
+          <polygon points="16,34 26,26 54,26 54,34" fill="#FDF4E7" stroke="#B4703A"/>
+          <circle cx="35" cy="50" r="3" fill="#B4703A" stroke="none"/>
+        </svg>
+      </div>
+      <h3>抽屉盒</h3>
+      <div class="en">Drawer / Slide Sleeve Box</div>
+      <p class="desc">由外封套与内抽屉组成，开箱仪式感强，常加丝带拉手或指扣，适合饰品、巧克力、茶叶、礼卡、护肤套装。</p>
+      <ul>
+        <li><span>常见材质</span><b>350gsm 白卡 / 特种纸 / 灰板硬抽</b></li>
+        <li><span>结构特点</span><b>外壳 + 内盒两件套</b></li>
+        <li><span>报价注意</span><b>确认是否加丝带拉手或内衬</b></li>
+      </ul>
+      <div class="pills"><span class="pill gold">开箱仪式感</span><span class="pill">两件套结构</span></div>
+    </div>
+
+    <!-- 6 其他定制盒型 -->
+    <div class="card box-card">
+      <span class="tag">06 · CUSTOM ETC</span>
+      <div class="box-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 84" fill="none" stroke="#8FA394" stroke-width="1.6" stroke-dasharray="4 3">
+          <rect x="26" y="18" width="68" height="48" rx="6" fill="#FAF7EE"/>
+          <path d="M48,42 L72,42 M60,30 L60,54" stroke="#B4703A" stroke-dasharray="none" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>其他定制盒型（etc）</h3>
+      <div class="en">Window / Gable / Pillow / Custom</div>
+      <p class="desc">除上述 5 类外，客户还可能咨询开窗盒、手提盒、枕头盒、展示盒、翻盖盒等。遇到陌生盒型不必慌张。</p>
+      <ul>
+        <li><span>接单原则</span><b>先让客户发参考图或实物照片</b></li>
+        <li><span>核价路径</span><b>把照片 + 折叠尺寸发供应商确认</b></li>
+        <li><span>忌讳动作</span><b>切勿不看图直接盲猜盒型名称</b></li>
+      </ul>
+      <div class="pills"><span class="pill">发图最准确</span><span class="pill">支持按样定做</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 纸张与表面处理 ==================== -->
+<section id="s2">
+  <div class="s-head"><span class="s-no">02</span><h2>纸张种类与表面处理</h2></div>
+  <p class="s-desc">材质决定盒子的挺度、手感与印刷还原度；表面覆膜则影响质感、防刮耐磨和防水防污能力。询价时必须问清纸张类型与覆膜要求。</p>
+
+  <h3>一、常见纸张种类（Paper Materials）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">纸张种类</th>
+          <th style="width:20%">英文表达</th>
+          <th style="width:34%">核心特点与手感</th>
+          <th style="width:28%">常见适配盒型</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>350gsm 白卡纸</td>
+          <td>350gsm Ivory Card / C1S</td>
+          <td>纸盒最常用基础材质，表面洁白光滑、挺度好、色彩还原度高、性价比优。</td>
+          <td>双插盒、锁底盒、轻量抽屉盒</td>
+        </tr>
+        <tr>
+          <td>棉卡</td>
+          <td>Cotton Paper / Cotton Card</td>
+          <td>纸质偏厚实柔和、吸墨柔和、带自然棉感，尤其适合做深压凹印（Debossing）与高端极简风。</td>
+          <td>高端彩盒、饰品抽屉盒、精装面纸</td>
+        </tr>
+        <tr>
+          <td>特种纸</td>
+          <td>Specialty / Textured Paper</td>
+          <td>自带纹理、珠光、触感或本色（如黑卡、充皮纸、压纹纸等），通常搭配烫金/击凸而非满版彩印。</td>
+          <td>硬盒面纸、高端礼盒、抽屉盒</td>
+        </tr>
+        <tr>
+          <td>瓦楞纸</td>
+          <td>Corrugated Paper (E/B Flute)</td>
+          <td>中间带波浪瓦楞夹层，抗压缓冲强、耐长途快递运输；可做牛皮本色或裱白卡彩印。</td>
+          <td>飞机盒、重物锁底盒、电商快递箱</td>
+        </tr>
+        <tr>
+          <td>其他纸张（etc）</td>
+          <td>Kraft / Art Paper / Greyboard</td>
+          <td>如环保牛皮纸、铜版纸（常作硬盒裱面）、灰板（硬盒内芯骨架）等，按客户需求或样品确认。</td>
+          <td>按客户图样与预算向供应商匹配</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>二、表面处理（Surface Finishing）</h3>
+  <div class="grid g2">
+    <div class="card">
+      <div class="pills" style="margin-bottom:10px"><span class="pill gold">最受欢迎 · 质感高级</span></div>
+      <h3 style="margin-top:0">覆哑膜（Matte Lamination）</h3>
+      <p style="font-size:13.5px;color:#556054">在印刷面覆盖一层哑光薄膜，表面柔和不反光，手感细腻高级，且能有效防潮防刮。</p>
+      <p style="font-size:13px;color:#6B7568;margin-bottom:0"><strong>适用场景：</strong>绝大多数欧美品牌彩盒、美妆护肤、礼盒；搭配<strong>局部 UV</strong> 或<strong>烫金</strong>时对比反差极强，质感突出。</p>
+    </div>
+    <div class="card">
+      <div class="pills" style="margin-bottom:10px"><span class="pill">色彩鲜艳 · 亮度高</span></div>
+      <h3 style="margin-top:0">覆亮膜（Gloss Lamination）</h3>
+      <p style="font-size:13.5px;color:#556054">在印刷面覆盖一层高光亮膜，使印刷色彩更鲜艳饱和、表面光滑反光，防水耐脏。</p>
+      <p style="font-size:13px;color:#6B7568;margin-bottom:0"><strong>适用场景：</strong>食品包装、日化快消、色彩鲜明需要高亮视觉冲击的产品包装。</p>
+    </div>
+  </div>
+  <div class="note">
+    <b>业务小贴士：</b>除覆哑膜 / 覆亮膜外，特种纸或牛皮纸有时也会选择<strong>不覆膜</strong>以保留原纸肌理；核价时只要明确写清楚“覆哑膜 / 覆亮膜 / 不覆膜”，工厂即可精准核算。
+  </div>
+</section>
+
+<!-- ==================== 03 Logo 工艺与内印 ==================== -->
+<section id="s3">
+  <div class="s-head"><span class="s-no">03</span><h2>Logo 工艺与内部印刷加价红线</h2></div>
+  <p class="s-desc">纸盒的视觉溢价主要来自 Logo 工艺与印刷面数。确认工艺时可以单选，也可以组合叠加（例如：底色印刷 + 覆哑膜 + Logo 烫金/凸印）。</p>
+
+  <div class="grid g3">
+    <div class="craft-card">
+      <span class="code">CRAFT 01 · HOT FOIL</span>
+      <b>烫金（Hot Foil Stamping）</b>
+      <p>利用金属箔热压转印，呈现亮金、哑金、银色、玫瑰金、黑金等金属光泽，提升品牌高级感；需开烫金版。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">CRAFT 02 · EMBOSSING</span>
+      <b>凸印 / 击凸（Embossing）</b>
+      <p>用凹凸模具将纸面 Logo 向上压出立体凸起浮雕感，可单独无色击凸，也可与烫金、印刷套准叠加。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">CRAFT 03 · DEBOSSING</span>
+      <b>凹印 / 压凹（Debossing）</b>
+      <p>将 Logo 向下压出凹陷质感，配棉卡或厚特种纸效果极佳，低调克制、触感清晰。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">CRAFT 04 · SPOT UV</span>
+      <b>局部 UV（Spot UV）</b>
+      <p>在指定 Logo 或图案上覆盖透明光油并固化，形成局部高光凸亮效果；搭配<strong>覆哑膜</strong>形成哑亮对比最经典。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">CRAFT 05 · PANTONE</span>
+      <b>专色（Spot / Pantone Color）</b>
+      <p>按潘通（Pantone）色号单独调配油墨印刷，品牌标准色准确无偏色，常用于大面积品牌底色或主 Logo。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">CRAFT 06 · CMYK PRINTING</span>
+      <b>常规印刷（CMYK Printing）</b>
+      <p>四色胶印/数码印，适合渐变色、照片图、多色复杂图案满版印刷，是最基础通用的印刷方式。</p>
+    </div>
+  </div>
+
+  <div class="note alert" style="margin-top:20px">
+    <b>【核心加价红线 · 必问项】内部是否需要印刷？（Inside Printing）</b>
+    <p style="margin-top:6px">问客户印刷要求时，<strong>一定要主动确认“盒子内部需不需要印刷”</strong>（例如飞机盒打开盒盖内侧印标语、彩盒内壁满印底色）。<strong>内部要印刷的话，需要双面印刷或额外工序，价格会比单面外印更高！</strong>切忌只按外印核价，事后客户说里面也要印导致亏本或重报。</p>
+  </div>
+</section>
+
+<!-- ==================== 04 内衬·尺寸·刀模图·交期 ==================== -->
+<section id="s4">
+  <div class="s-head"><span class="s-no">04</span><h2>内衬选型 · 设计图与刀模图流程 · 参考交期</h2></div>
+  <p class="s-desc">除了盒子本体，内衬、折叠后尺寸、设计图格式、刀模图协作以及生产交期，是新人最容易漏问或说错的 4 个实操环节。</p>
+
+  <h3>一、要不要做内衬（Insert / Tray）？</h3>
+  <div class="note warn">
+    <b>默认原则：一般来说都是不需要内衬的。</b> 不要默认给客户加内衬拉高报价；仅当产品易碎（如玻璃瓶）、需要固定摆放位置（如套装礼盒）或客户明确提出时，再按以下材质确认：
+  </div>
+  <div class="grid g4">
+    <div class="craft-card">
+      <span class="code">INSERT 01</span>
+      <b>纸内衬（Paper / Cardboard）</b>
+      <p>环保可回收、成本相对亲民，可折成卡槽固定常规瓶罐或小件，最常见于彩盒与飞机盒。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">INSERT 02</span>
+      <b>EVA 内衬（EVA Foam）</b>
+      <p>高密度、挺括工整、防震保护极佳，可覆绒面，高端精装硬盒与 3C/香薰礼盒常用，成本偏高。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">INSERT 03</span>
+      <b>海绵内衬（Sponge / Foam）</b>
+      <p>柔软回弹好、缓冲减震，适合珠宝首饰、轻量精密件，价格通常低于高密度 EVA。</p>
+    </div>
+    <div class="craft-card">
+      <span class="code">INSERT 04</span>
+      <b>塑料内衬（Plastic / Blister）</b>
+      <p>吸塑成型贴合度高（如 PET/PVC/植绒吸塑），适合大批量美妆、食品或异形件固定，需开吸塑模。</p>
+    </div>
+  </div>
+
+  <h3>二、折叠后尺寸 · 设计图格式 · 空白刀模图标准流程</h3>
+  <div class="rule-grid" style="margin-bottom:16px">
+    <div class="rule">
+      <span class="ic">SPEC · FINISHED DIMENSIONS</span>
+      <b>确认“折叠后的尺寸信息”（L × W × H）</b>
+      <p>务必向客户确认盒子<strong>折叠成型后的长 × 宽 × 高</strong>（并标明单位 mm / cm / inch），而不是展开平铺的纸张尺寸。如果有内装物尺寸，也可一并告知供应商协助定盒寸。</p>
+    </div>
+    <div class="rule">
+      <span class="ic">FILE FORMAT · VECTOR ARTWORK</span>
+      <b>设计图格式要求：AI 或 PDF</b>
+      <p>用于正式排产印刷的设计稿必须是 <strong>AI 或 PDF</strong> 格式（文字转曲、出血齐全）。客户如果初期只有 PNG/JPG 图标，可以先看大概核价，但打样/大货前必须拿到规范 AI/PDF 文件。</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="step">
+      <div class="num">1</div>
+      <b>确认盒型与折叠尺寸</b>
+      <p>向客户收集盒型（如双插盒/飞机盒）及折叠后长×宽×高，确认是否需要内衬。</p>
+    </div>
+    <div class="step accent">
+      <div class="num">2</div>
+      <b>找供应商要空白刀模图</b>
+      <p>若客户需要刀模图（Dieline），业务员直接找供应商按盒型与尺寸出<strong>空白刀模图</strong>。</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <b>客户按刀模图做设计</b>
+      <p>空白刀模图<strong>只有尺寸和刀线/折线信息</strong>，发给客户后由客户在对应位置放 Logo 与图案。</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <b>回传 AI / PDF 核对排产</b>
+      <p>客户完成设计后导出 <strong>AI 或 PDF</strong> 回传，发供应商核对工艺细节与出血即可安排打样/生产。</p>
+    </div>
+  </div>
+
+  <h3>三、生产参考交期（Lead Time）</h3>
+  <div class="rule-grid">
+    <div class="rule">
+      <span class="ic">LEAD TIME · &lt; 5,000 PCS</span>
+      <div class="big-n">11 ~ 13 天</div>
+      <b>数量小于 5,000 个的常规参考交期</b>
+      <p>常规纸盒订单在数量<strong>小于 5,000 个</strong>时，设计图确认定稿后，大货生产交期基本为 <strong>11~13 天</strong>（具体以最终工艺复杂度与供应商排期确认结果为准）。</p>
+    </div>
+    <div class="rule danger">
+      <span class="ic">ALERT · ≥ 5,000 PCS / 复杂工艺</span>
+      <div class="big-n">须单独核期</div>
+      <b>大批量或硬盒+复杂内衬请先问供应商</b>
+      <p>数量达到 5,000 个及以上，或涉及手工硬盒、特殊定制内衬、多重叠加工艺时，务必在报价前向供应商核准最新排期，切勿直接套用 11~13 天口头承诺。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 9项规格自检 ==================== -->
+<section id="s5">
+  <div class="s-head"><span class="s-no">05</span><h2>找供应商核价前 · 9 项规格自检清单</h2></div>
+  <p class="s-desc">点击卡片可逐项打勾自检。把这 9 项核对清楚再发给工厂，一次就能拿到精准报价，避免反复来回追问拖慢成单。</p>
+
+  <div class="chk-bar">
+    <span>点击下方卡片标记已向客户确认的规格项：</span>
+    <span class="chk-progress" id="chkProgress">已确认 0 / 9 项</span>
+  </div>
+
+  <div class="chk-grid" id="chkGrid">
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>1. 盒子的类型</b><p>双插盒 / 锁底盒 / 飞机盒 / 硬盒 / 抽屉盒等（不确定让客户发图）。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>2. 纸的种类</b><p>350gsm 白卡纸 / 棉卡 / 特种纸 / 瓦楞纸等。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>3. 采购数量</b><p>确认准确数量或阶梯数量（如 500 / 1000 / 3000），决定单价与交期。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>4. 表面处理</b><p>覆哑膜、覆亮膜，还是保留原纸不覆膜。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>5. Logo 工艺与内印</b><p>烫金/凸印/凹印/UV/专色/印刷；明确<strong>内部是否印刷（内印更贵）</strong>。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>6. 设计图格式</b><p>客户是否已有 AI 或 PDF 矢量设计图，还是需要走刀模图设计。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>7. 是否需要内衬</b><p>一般不需要；如要做，确认纸内衬 / EVA / 海绵 / 塑料等。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>8. 折叠后尺寸 &amp; 刀模图</b><p>确认折叠后长×宽×高；客户需要刀模图时向供应商索取空白刀模图。</p></div>
+    </div>
+    <div class="chk-item" onclick="toggleChk(this)">
+      <div class="chk-box">✓</div>
+      <div class="chk-body"><b>9. 交期预期</b><p>&lt; 5,000 个基本 11~13 天；大货急单或 ≥ 5,000 个先跟工厂核期。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06 交互式询价规格单生成器 ==================== -->
+<section id="s6">
+  <div class="s-head"><span class="s-no">06</span><h2>询价规格单生成器（对客英文 + 对厂中文）</h2></div>
+  <p class="s-desc">纸盒无固定价表，本工具用于把客户零散需求快速整理成标准化规格单：勾选/填写下方参数，右侧自动校验完整性、联动交期与内印加价提醒，一键复制发给客户确认或直接发给供应商核价。</p>
+
+  <div class="calc">
+    <div class="calc-form">
+      <div class="field">
+        <label>1. 盒子类型（Box Style）</label>
+        <div class="seg" id="segBox">
+          <button type="button" data-v="双插盒|Tuck End Box" class="on">双插盒</button>
+          <button type="button" data-v="锁底盒|Auto Lock Bottom Box">锁底盒</button>
+          <button type="button" data-v="飞机盒|Corrugated Mailer Box">飞机盒</button>
+          <button type="button" data-v="硬盒|Rigid Gift Box">硬盒</button>
+          <button type="button" data-v="抽屉盒|Drawer Box">抽屉盒</button>
+          <button type="button" data-v="其他定制盒型|Custom Box Style">其他定制</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>2. 纸张种类（Paper Material）</label>
+        <div class="seg" id="segPaper">
+          <button type="button" data-v="350gsm 白卡纸|350gsm Ivory Card (C1S)" class="on">350gsm 白卡纸</button>
+          <button type="button" data-v="棉卡|Cotton Paper">棉卡</button>
+          <button type="button" data-v="特种纸|Specialty Paper">特种纸</button>
+          <button type="button" data-v="瓦楞纸|Corrugated Paper">瓦楞纸</button>
+          <button type="button" data-v="其他纸张|Other Paper">其他</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>3. 采购数量（Quantity · pcs）</label>
+        <input type="number" id="inQty" value="1000" min="1" step="50" placeholder="输入数量，如 1000">
+        <div class="qty-presets" id="qtyPresets">
+          <button type="button" data-q="500">500</button>
+          <button type="button" data-q="1000" class="on">1,000</button>
+          <button type="button" data-q="2000">2,000</button>
+          <button type="button" data-q="3000">3,000</button>
+          <button type="button" data-q="5000">5,000</button>
+          <button type="button" data-q="10000">10,000</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>4. 折叠后的尺寸（Finished Folded Size：长 × 宽 × 高）</label>
+        <div class="dim-row">
+          <input type="number" id="inL" value="120" min="1" placeholder="长 L">
+          <input type="number" id="inW" value="80" min="1" placeholder="宽 W">
+          <input type="number" id="inH" value="40" min="1" placeholder="高 H">
+          <select id="inUnit" aria-label="尺寸单位">
+            <option value="mm" selected>mm</option>
+            <option value="cm">cm</option>
+            <option value="inch">inch</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>5. 表面处理（Surface Finish）</label>
+        <div class="seg" id="segFinish">
+          <button type="button" data-v="覆哑膜|Matte Lamination" class="on">覆哑膜</button>
+          <button type="button" data-v="覆亮膜|Gloss Lamination">覆亮膜</button>
+          <button type="button" data-v="不覆膜|No Lamination">不覆膜</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>6. Logo 工艺（可多选 · Logo / Printing Craft）</label>
+        <div class="chip-row" id="craftChips">
+          <button type="button" class="chip on" data-v="烫金|Hot Foil Stamping">烫金</button>
+          <button type="button" class="chip" data-v="凸印|Embossing">凸印</button>
+          <button type="button" class="chip" data-v="凹印|Debossing">凹印</button>
+          <button type="button" class="chip" data-v="局部UV|Spot UV">UV</button>
+          <button type="button" class="chip" data-v="专色|Pantone Spot Color">专色</button>
+          <button type="button" class="chip on" data-v="印刷|CMYK Printing">印刷</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>7. 内部是否需要印刷（Inside Printing）</label>
+        <div class="seg" id="segInside">
+          <button type="button" data-v="no" class="on">不需要（仅外印）</button>
+          <button type="button" data-v="yes">需要内部印刷（价格更高）</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>8. 内衬选择（Insert · 一般不需要）</label>
+        <div class="seg" id="segInsert">
+          <button type="button" data-v="不需要内衬|No Insert Needed" class="on">不需要（默认）</button>
+          <button type="button" data-v="纸内衬|Paper Insert">纸内衬</button>
+          <button type="button" data-v="EVA内衬|EVA Insert">EVA</button>
+          <button type="button" data-v="海绵内衬|Foam/Sponge Insert">海绵</button>
+          <button type="button" data-v="塑料内衬|Plastic Blister Tray">塑料</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label>9. 设计图与刀模图状态（Artwork &amp; Dieline）</label>
+        <div class="seg" id="segArt">
+          <button type="button" data-v="has_ai_pdf" class="on">已有 AI / PDF 设计图</button>
+          <button type="button" data-v="need_dieline">需要空白刀模图再设计</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-out">
+      <div class="lbl">SPEC READINESS &amp; DISPATCH</div>
+      <div class="ready-badge ok" id="readyBadge">✓ 核心规格已齐 · 可直接向供应商核价</div>
+
+      <div class="orow"><span>盒型 / 纸张</span><b id="oBoxPaper">—</b></div>
+      <div class="orow"><span>折叠后尺寸</span><b id="oDim">—</b></div>
+      <div class="orow"><span>数量与参考交期</span><b id="oQtyLead">—</b></div>
+      <div class="orow"><span>表面 / Logo 工艺</span><b id="oCraft">—</b></div>
+      <div class="orow"><span>内部印刷</span><b id="oInside">—</b></div>
+      <div class="orow"><span>内衬 / 设计图</span><b id="oInsertArt">—</b></div>
+
+      <div class="out-alert" id="insideWarn" style="display:none">
+        ⚠ 已选择<strong>内部需要印刷</strong>：双面/内壁印刷工序更复杂，工厂核价会明显高于仅外印，请务必在询价单中醒目标注并提醒客户。
+      </div>
+      <div class="out-tip" id="dielineTip" style="display:none">
+        📐 客户需要<strong>刀模图</strong>：请将盒型与折叠后尺寸发供应商索取<strong>空白刀模图（只有尺寸与刀线信息）</strong>，发给客户完成设计后导出 AI / PDF 回传。
+      </div>
+
+      <div class="preview-tabs">
+        <button type="button" class="ptab on" id="tabCn" onclick="switchPreview('cn')">对工厂中文询价单</button>
+        <button type="button" class="ptab" id="tabEn" onclick="switchPreview('en')">对客英文确认话术</button>
+      </div>
+      <div class="preview-box" id="previewBox"></div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn-copy" onclick="copyCurrentSpec()">复制当前文本</button>
+        <button type="button" class="btn-ghost" onclick="copyOtherSpec()" id="btnCopyOther">复制英文对客版</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 07 新人实战自测 ==================== -->
+<section id="s7">
+  <div class="s-head"><span class="s-no">07</span><h2>新人实战自测（5 题过关）</h2></div>
+  <p class="s-desc">检验你是否真正掌握纸盒询盘的规格收集、内印加价、刀模图协作和交期口径。</p>
+
+  <div class="quiz" id="quiz">
+    <div class="q" data-ans="1">
+      <div class="t"><i>Q1</i>客户发来一句 “How much for 2,000 custom paper boxes?”，业务员第一步最应该做什么？</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,0)">A. 凭经验直接报一个大概区间价，先留住客户</button>
+        <button class="opt" onclick="ans(this,1)">B. 向客户确认盒型、折叠后尺寸、纸张、表面处理、Logo 工艺、是否内印及内衬需求，再找供应商核价</button>
+        <button class="opt" onclick="ans(this,2)">C. 直接默认按最贵的硬盒 + EVA 内衬报价</button>
+      </div>
+      <div class="explain">解析：纸盒是全定制产品，无统一价目表，必须先把核心规格信息问清楚再找工厂核价。</div>
+    </div>
+
+    <div class="q" data-ans="2">
+      <div class="t"><i>Q2</i>客户问飞机盒能不能在盒盖内侧也印一段欢迎语，关于价格的说法正确的是？</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,0)">A. 只要同一张纸一起印，内印都是免费赠送的</button>
+        <button class="opt" onclick="ans(this,1)">B. 内部印刷只比外印贵几分钱，不用专门向供应商说明</button>
+        <button class="opt" onclick="ans(this,2)">C. 内部需要印刷价格会更高，核价时必须明确告知供应商并提前向客户说明</button>
+      </div>
+      <div class="explain">解析：明确红线——内部是否需要印刷必问，内部印刷价格更高，不能漏报。</div>
+    </div>
+
+    <div class="q" data-ans="0">
+      <div class="t"><i>Q3</i>客户没有设计师能自己画展开结构，向我们要刀模图（Dieline），正确流程是？</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,0)">A. 先确认盒型与折叠后尺寸，找供应商要空白刀模图（只有尺寸信息），发给客户在上面完成设计再导出 AI/PDF</button>
+        <button class="opt" onclick="ans(this,1)">B. 随便在网上找一张通用纸盒图片发给客户</button>
+        <button class="opt" onclick="ans(this,2)">C. 告诉客户我们不提供刀模图，必须客户自己画</button>
+      </div>
+      <div class="explain">解析：客户需要刀模图可找供应商要，提供的是空白、只含尺寸与刀线信息的刀模图，客户据此设计后输出 AI 或 PDF。</div>
+    </div>
+
+    <div class="q" data-ans="1">
+      <div class="t"><i>Q4</i>关于纸盒内衬（Insert）和设计图格式，以下哪项表述完全正确？</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,0)">A. 所有纸盒默认都要配 EVA 内衬；设计图用微信发 JPG 截图就能印刷</button>
+        <button class="opt" onclick="ans(this,1)">B. 一般来说不需要内衬（若要做可选纸内衬、EVA、海绵、塑料等）；正式设计图需 AI 或 PDF 格式</button>
+        <button class="opt" onclick="ans(this,2)">C. 只能做纸内衬，不支持 EVA 或塑料内衬</button>
+      </div>
+      <div class="explain">解析：内衬默认不需要，按客户需求可选纸内衬/EVA/海绵/塑料等；正式印刷设计图要求 AI 或 PDF 格式。</div>
+    </div>
+
+    <div class="q" data-ans="2">
+      <div class="t"><i>Q5</i>客户订购 3,000 个定制白卡双插盒，问大概多久能做好，你的参考口径是？</div>
+      <div class="opts">
+        <button class="opt" onclick="ans(this,0)">A. 3~5 天现货秒发</button>
+        <button class="opt" onclick="ans(this,1)">B. 至少需要 45 天以上</button>
+        <button class="opt" onclick="ans(this,2)">C. 数量小于 5,000 个的交期基本在 11~13 天（具体以设计定稿后供应商排期为准）</button>
+      </div>
+      <div class="explain">解析：记住核心交期锚点——数量小于 5,000 个时，纸盒交期基本为 11~13 天。</div>
+    </div>
+
+    <div class="score">
+      <div class="v" id="qScore">0 / 5</div>
+      <div class="t" id="qMsg">完成全部 5 题，检验纸盒规格收集与报价基本功</div>
+      <button type="button" onclick="resetQuiz()">重新测验</button>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="97.477 169.836 371.026 226.417"><g>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M0 566.929H566.929V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="&#x56FE;&#x5C42; 1">
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M126.254 182.185H153.142V183.12599H126.254Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M183.572 182.185H210.46V183.12599H183.572Z" fill="currentColor"/>
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,249.3657,373.7582)" d="M0 0C-1.256-.071-2.198-.209-2.826-.419L-3.663 .523 9.938 .732 11.194 2.093 13.601 .627 13.811 .523C13.811 .453 13.74 .382 13.601 .313L12.973-.523 12.869-6.068 13.811-7.219C14.02-7.36 13.983-7.499 13.706-7.638L10.462-7.533-.628-7.743C-1.815-7.813-2.757-7.918-3.454-8.057L-4.291-7.219 10.043-7.01V-3.557L1.465-3.662C.487-3.732-.455-3.837-1.36-3.976L-2.198-3.139 10.043-3.034 10.148 0 10.043 .104ZM-.837-9.834C-.769-9.696-.665-9.662-.523-9.73-.455-9.73-.419-9.8-.419-9.939-.209-12.382-.56-14.3-1.465-15.694-2.093-16.322-2.896-16.497-3.872-16.218-4.5-15.869-4.5-15.38-3.872-14.752-2.268-13.638-1.256-11.998-.837-9.834M12.136-8.685 14.125-10.462C14.263-10.671 14.229-10.847 14.02-10.985 13.46-11.195 12.414-11.684 10.88-12.451 9.555-13.079 8.509-13.567 7.742-13.916 9.625-16.287 12.973-18.241 17.786-19.774 17.995-19.845 17.959-19.947 17.681-20.088 16.564-20.088 15.485-20.75 14.438-22.077 9.137-19.636 6.241-15.904 5.754-10.881 5.335-16.949 .837-20.821-7.743-22.495-7.884-22.495-7.952-22.459-7.952-22.391-7.952-22.32-7.918-22.25-7.847-22.181-.314-20.366 3.486-16.218 3.557-9.73V-7.847L6.382-8.999 5.859-9.73V-9.834C6.207-11.299 6.764-12.555 7.533-13.602 9.275-12.068 10.81-10.428 12.136-8.685" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,318.2964,386.3133)" d="M0 0C2.302-1.117 3.453-2.059 3.453-2.825 3.313-3.663 2.755-4.255 1.779-4.603 1.29-4.674 1.01-4.464 .942-3.976 .801-2.302 .419-1.046-.209-.209-.28 0-.209 .068 0 0M-5.44 11.404C-6.487 11.404-7.428 11.333-8.266 11.195L-9.103 11.927 1.256 12.136 2.721 13.497 4.394 11.927C4.534 11.786 4.499 11.718 4.29 11.718L-3.033 11.508-1.151 10.881C-1.082 10.881-1.012 10.845-.941 10.776-1.012 10.707-1.082 10.636-1.151 10.567L-1.255 10.462C-1.326 10.322-1.431 10.008-1.569 9.521V3.348L.628 3.452 1.988 4.812 3.663 3.243C3.801 3.034 3.767 2.93 3.558 2.93L-1.569 2.825V-7.638H2.826L4.08-6.277 5.964-7.847C6.103-8.056 6.068-8.161 5.859-8.161L-6.696-8.37C-7.882-8.37-8.824-8.475-9.521-8.684L-10.357-7.743H-3.871V2.721H-4.185C-4.394 2.721-4.673 2.685-5.021 2.616-5.929 2.616-6.591 2.545-7.01 2.407L-7.742 3.243-3.871 3.348V7.219L-3.975 11.404ZM-15.903 5.545C-16.043 5.475-16.148 5.509-16.217 5.649-16.217 5.789-16.148 5.893-16.008 5.963L-11.613 6.173-10.462 7.429-8.998 6.068C-8.998 5.927-9.033 5.859-9.103 5.859L-12.136 5.649V1.151H-10.88L-9.626 2.407-8.056 1.046C-8.056 .905-8.091 .837-8.161 .837L-12.241 .628-12.346-6.382-7.952-4.708C-7.674-4.64-7.638-4.708-7.847-4.917L-12.66-8.056C-12.939-8.266-13.392-8.58-14.02-8.998-14.438-9.276-14.752-9.485-14.961-9.626H-15.066C-15.206-9.765-15.311-9.765-15.38-9.626L-16.531-7.743C-16.671-7.602-16.636-7.533-16.427-7.533-16.287-7.463-16.008-7.392-15.589-7.324-15.032-7.255-14.613-7.151-14.333-7.01V.418C-15.032 .418-15.834 .348-16.739 .209-17.019 .139-17.229 .104-17.367 .104L-18.1 .837-14.333 1.046-14.438 5.545ZM-15.066 15.066-12.555 14.229C-12.416 14.088-12.416 13.95-12.555 13.811L-12.869 13.392C-13.219 12.484-13.601 11.543-14.02 10.567L-10.88 10.776-9.73 11.927-8.266 10.567C-8.126 10.427-8.161 10.357-8.37 10.357L-14.229 10.043C-15.834 7.115-17.613 4.185-19.565 1.256-19.706 1.115-19.774 1.185-19.774 1.465-17.613 4.742-16.043 9.276-15.066 15.066" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M355.527 183.127H382.41603V182.186H355.527Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,0,566.929)" d="M412.845 183.127H439.734V182.186H412.845Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,108.0396,347.06245)" d="M0 0C.733 0 1.324 .224 1.772 .671 2.22 1.119 2.444 1.709 2.444 2.443V25.252C2.444 25.984 2.22 26.575 1.772 27.023 1.324 27.471 .733 27.695 0 27.695V28.103H7.332V27.695C6.599 27.695 6.008 27.471 5.561 27.023 5.112 26.575 4.888 25.984 4.888 25.252V2.443C4.888 1.709 5.112 1.119 5.561 .671 6.008 .224 6.599 0 7.332 0H13.441C14.908 0 16.122 .448 17.086 1.343 18.05 2.24 18.736 3.421 19.143 4.886H19.55L18.736-.408H0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,172.3921,347.06245)" d="M0 0C.733 0 1.324 .224 1.772 .671 2.22 1.119 2.444 1.709 2.444 2.443V25.252C2.444 25.984 2.22 26.575 1.772 27.023 1.324 27.471 .733 27.695 0 27.695V28.103H7.332V27.695C6.599 27.695 6.008 27.471 5.561 27.023 5.112 26.575 4.888 25.984 4.888 25.252V2.443C4.888 1.709 5.112 1.119 5.561 .671 6.008 .224 6.599 0 7.332 0V-.408H0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,224.1191,318.95933)" d="M0 0H4.073L23.624-24.356V-2.851C23.624-2.119 23.399-1.528 22.952-1.08 22.503-.632 21.913-.408 21.179-.408V0H26.475V-.408C25.741-.408 25.15-.632 24.703-1.08 24.255-1.528 24.031-2.119 24.031-2.851V-28.511H23.624L4.073-4.154V-25.66C4.073-26.394 4.298-26.984 4.745-27.432 5.193-27.879 5.784-28.103 6.517-28.103V-28.511H1.222V-28.103C1.955-28.103 2.546-27.879 2.995-27.432 3.442-26.984 3.666-26.394 3.666-25.66V-3.625L1.874-1.425C1.656-1.127 1.385-.882 1.059-.693 .734-.503 .38-.408 0-.408Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,294.9888,333.2152)" d="M0 0C0 2.119 .386 4.073 1.161 5.865 1.934 7.657 2.986 9.205 4.316 10.509 5.646 11.812 7.201 12.831 8.98 13.563 10.758 14.296 12.652 14.663 14.663 14.663 15.421 14.663 16.231 14.608 17.084 14.5 17.94 14.391 18.782 14.228 19.611 14.012 20.439 13.794 21.239 13.536 22.014 13.238 22.787 12.938 23.458 12.586 24.03 12.179L25.251 6.558H24.845C24.654 7.291 24.43 7.996 24.171 8.676 23.915 9.354 23.608 9.979 23.255 10.549 22.903 11.12 22.474 11.614 21.973 12.036 21.469 12.457 20.866 12.775 20.16 12.993 19.808 13.101 19.393 13.204 18.918 13.299 18.442 13.393 17.955 13.482 17.452 13.563 16.95 13.645 16.455 13.712 15.966 13.767 15.477 13.821 15.042 13.848 14.663 13.848 12.978 13.848 11.403 13.502 9.938 12.81 8.471 12.118 7.201 11.16 6.129 9.938 5.056 8.716 4.208 7.256 3.583 5.56 2.959 3.862 2.646 2.009 2.646 0 2.646-2.01 2.959-3.864 3.583-5.559 4.208-7.258 5.056-8.716 6.129-9.937 7.201-11.16 8.471-12.117 9.938-12.809 11.403-13.501 12.978-13.847 14.663-13.847 15.504-13.847 16.345-13.808 17.186-13.725 18.027-13.644 18.823-13.501 19.569-13.298 20.317-13.095 21.009-12.817 21.647-12.463 22.286-12.111 22.82-11.663 23.255-11.118V-2.852C23.255-2.118 23.032-1.527 22.584-1.079 22.137-.631 21.546-.407 20.812-.407V0H28.144V-.407C27.41-.407 26.819-.631 26.372-1.079 25.924-1.527 25.701-2.118 25.701-2.852V-11.282C24.94-11.935 24.118-12.471 23.235-12.892 22.352-13.313 21.436-13.659 20.487-13.93 19.536-14.201 18.564-14.39 17.574-14.5 16.583-14.607 15.611-14.664 14.663-14.664 12.652-14.664 10.758-14.297 8.98-13.563 7.201-12.83 5.646-11.812 4.316-10.509 2.986-9.206 1.934-7.658 1.161-5.865 .386-4.073 0-2.118 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,363.4556,319.36753)" d="M0 0V.408H7.901V0C7.167 0 6.741-.156 6.619-.468 6.496-.78 6.625-1.249 7.004-1.873L14.051-13.399 21.096-1.873C21.478-1.249 21.612-.78 21.504-.468 21.395-.156 20.974 0 20.243 0V.408H25.659V0C24.926 0 24.171-.156 23.398-.468 22.625-.78 22.047-1.249 21.668-1.873L14.337-13.848V-25.251C14.337-25.985 14.561-26.576 15.008-27.023 15.456-27.471 16.047-27.695 16.78-27.695V-28.103H9.449V-27.695C10.183-27.695 10.773-27.471 11.221-27.023 11.668-26.576 11.892-25.985 11.892-25.251V-14.744L4.033-1.873C3.651-1.249 3.067-.78 2.279-.468 1.492-.156 .731 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,440.0269,319.0008)" d="M0 0V-.407C-.734-.407-1.324-.631-1.772-1.08-2.219-1.527-2.443-2.118-2.443-2.851V-17.879C-2.443-19.591-2.213-21.058-1.751-22.278-1.289-23.5-.666-24.491 .122-25.251 .91-26.012 1.833-26.569 2.893-26.922 3.951-27.276 5.091-27.452 6.313-27.452 7.536-27.452 8.676-27.276 9.735-26.922 10.793-26.569 11.716-26.012 12.505-25.251 13.292-24.491 13.916-23.5 14.378-22.278 14.838-21.058 15.07-19.591 15.07-17.879V-2.851C15.07-2.118 14.847-1.527 14.399-1.08 13.949-.631 13.359-.407 12.627-.407V0H17.921V-.407C17.188-.407 16.598-.631 16.15-1.08 15.702-1.527 15.479-2.118 15.479-2.851V-17.879C15.479-19.781 15.213-21.422 14.683-22.809 14.154-24.193 13.427-25.333 12.505-26.229 11.581-27.125 10.501-27.792 9.266-28.225 8.031-28.66 6.708-28.878 5.296-28.878 3.883-28.878 2.559-28.66 1.324-28.225 .089-27.792-.991-27.125-1.915-26.229-2.837-25.333-3.564-24.193-4.093-22.809-4.623-21.422-4.888-19.781-4.888-17.879V-2.851C-4.888-2.118-5.112-1.527-5.56-1.08-6.007-.631-6.598-.407-7.332-.407V0Z" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,265.3032,177.70453)" d="M0 0C-2.39-.057-5.093-1.764-8.108-5.121-11.238-8.535-13.6-12.518-15.192-17.07-17.582-23.897-19.062-31.779-19.631-40.712-19.746-42.135-19.801-44.553-19.801-47.966-14.567-44.041-10.242-40.229-6.828-36.529-2.048-31.295 1.28-25.833 3.158-20.143 4.296-16.785 4.835-12.973 4.779-8.706 4.723-6.373 4.409-4.495 3.841-3.072 3.271-1.536 2.418-.569 1.28-.17 .882-.057 .455 0 0 0M8.535-52.234C7.624-55.08 5.96-58.479 3.542-62.434 1.123-66.389-1.537-69.816-4.438-72.718-8.479-76.871-12.29-78.919-15.875-78.863-18.606-78.863-20.996-77.711-23.044-75.407-25.093-73.103-26.714-69.874-27.909-65.72-28.82-62.704-29.488-59.36-29.915-55.69-30.342-52.021-30.483-48.137-30.342-44.041-30.199-39.944-29.772-35.861-29.062-31.792-28.351-27.725-27.213-23.785-25.647-19.972-24.083-16.161-22.191-12.746-19.972-9.73-17.752-6.714-14.965-4.153-11.607-2.048-8.251 .056-4.495 1.422-.341 2.048H-.085C.654 2.048 1.336 1.963 1.963 1.793 3.727 1.223 5.006-.143 5.804-2.304 6.429-3.956 6.771-6.06 6.829-8.62 6.884-13.173 6.316-17.24 5.121-20.825 3.129-26.799-.341-32.49-5.292-37.896-9.047-41.992-13.884-46.204-19.801-50.527-19.746-53.941-19.631-56.986-19.46-59.66-18.834-68.366-16.359-72.633-12.034-72.462-8.62-72.292-4.865-69.646-.768-64.525 2.531-60.372 4.779-56.161 5.975-51.893 6.146-51.209 6.743-50.983 7.767-51.209 8.393-51.38 8.648-51.722 8.535-52.234" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,278.3618,268.2611)" d="M0 0C0-.056-.029-.113-.085-.171-1.054-4.381-1.28-8.122-.768-11.395-.256-14.666 .854-17.497 2.561-19.886 3.869-21.594 5.292-22.646 6.829-23.044 8.364-23.442 9.872-23.258 11.352-22.49 12.831-21.721 14.239-20.612 15.577-19.161 16.913-17.71 18.123-15.96 19.204-13.912 21.936-8.791 23.741-2.531 24.624 4.865 25.505 12.263 25.235 19.802 23.813 27.483 19.204 24.183 15.249 20.939 11.949 17.752 5.576 11.665 1.592 5.748 0 0M-1.877 .768C-.171 6.8 3.954 12.973 10.499 19.289 14.026 22.646 18.293 26.088 23.301 29.617 22.048 34.794 20.228 39.375 17.839 43.358 17.099 37.156 15.534 31.607 13.145 26.715 11.664 23.812 10.029 21.451 8.237 19.631 6.444 17.809 4.723 16.7 3.073 16.302 .967 15.846-.883 15.889-2.475 16.43-4.068 16.97-5.32 17.881-6.231 19.161-7.141 20.442-7.809 21.905-8.236 23.557-8.663 25.207-8.847 26.971-8.791 28.849-8.676 31.864-8.308 34.994-7.682 38.237-7.056 41.48-6.288 44.211-5.376 46.431-5.093 47.227-4.31 47.696-3.03 47.839-1.749 47.981-.597 47.754 .427 47.156 1.451 46.559 1.821 45.776 1.537 44.809 .967 43.158 .398 41.054-.171 38.493-.74 35.933-1.237 33.116-1.664 30.043-2.091 26.971-2.105 24.31-1.707 22.063-1.31 19.814-.427 18.549 .939 18.265 1.451 18.208 2.02 18.235 2.646 18.35 4.012 18.635 5.463 19.601 6.999 21.252 8.535 22.902 9.957 25.036 11.266 27.653 13.883 32.945 15.449 39.062 15.961 46.004 16.074 47.028 16.529 47.967 17.326 48.82 18.123 49.674 19.019 50.299 20.015 50.698 21.01 51.096 22.034 51.224 23.088 51.082 24.14 50.939 24.893 50.442 25.35 49.589 27.682 45.718 29.531 40.768 30.897 34.738 33.172 36.159 35.62 37.64 38.237 39.176 38.805 39.517 39.275 39.39 39.646 38.792 40.015 38.194 39.887 37.725 39.261 37.384 36.473 35.732 33.827 34.111 31.324 32.519 32.233 27.682 32.746 22.661 32.86 17.454 32.974 12.248 32.647 7.126 31.879 2.091 31.11-2.944 29.929-7.511 28.336-11.608 26.743-15.705 24.581-19.131 21.85-21.892 19.119-24.652 15.988-26.288 12.461-26.8 10.298-27.141 8.165-26.771 6.06-25.69 4.068-24.667 2.333-23.129 .854-21.081-1.024-18.407-2.248-15.278-2.816-11.693-3.386-8.108-3.102-4.011-1.963 .597-1.963 .655-1.935 .712-1.877 .768" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,197.5015,244.25183)" d="M0 0C-5.99 0-11.978 .897-17.697 2.724-25.399 5.185-32.517 9.224-39.401 13.13-41.373 14.25-43.345 15.369-45.331 16.453-53.521 20.92-63.292 25.492-73.664 25.53H-73.771C-84.37 25.53-94.112 19.855-97.487 11.705-97.747 11.078-98.461 10.775-99.097 11.038-99.725 11.298-100.024 12.019-99.764 12.648-95.353 23.298-83.511 27.965-73.654 27.994-62.733 27.954-52.612 23.23-44.15 18.615-42.153 17.525-40.169 16.399-38.184 15.273-31.411 11.429-24.406 7.454-16.948 5.071-1.577 .162 15.813 2.259 29.574 10.679 30.157 11.033 30.913 10.851 31.268 10.271 31.623 9.691 31.44 8.933 30.86 8.578 21.618 2.922 10.807 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,410.0347,247.97641)" d="M0 0C-6.741 0-13.487 .721-20.103 2.195-27.637 3.874-35 6.499-42.119 9.038-45.936 10.398-49.882 11.806-53.795 13.045-62.454 15.786-75.419 19.153-87.925 16.731-88.594 16.605-89.239 17.039-89.369 17.707-89.498 18.375-89.062 19.021-88.393 19.15-75.333 21.678-61.967 18.217-53.051 15.393-49.096 14.141-45.128 12.727-41.292 11.358-34.242 8.845-26.953 6.245-19.567 4.6 6.67-1.245 35.039 5.062 56.325 21.468 56.865 21.884 57.637 21.783 58.053 21.245 58.468 20.706 58.369 19.932 57.83 19.516 41.338 6.808 20.704 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,303.7153,232.02622)" d="M0 0C1.939-.363 3.878-.717 5.819-1.018 4.497 1.09 7.722 12.884 7.374 13.511 6.159 15.702 5.502 18.062 5.698 20.599 7.76 23.234 11.481 26.868 11.939 27.15 16.154 29.757 22.386 30.239 27.821 28.364L28.544 28.113C30.504 27.428 32.534 26.715 34.707 26.715H34.75L34.74 28.652H34.707C32.862 28.652 31.074 29.276 29.184 29.941L28.45 30.197C22.489 32.243 15.606 31.689 10.919 28.794 10.699 28.658 10.35 28.429 9.924 28.142 11.038 29.727 12.355 31.222 13.666 32.682L14.538 33.655C15.888 35.172 17.246 36.86 18.408 38.684L18.405 38.474H18.634C23.307 38.474 27.87 40.596 30.884 44.177L29.406 45.424C26.922 42.472 23.235 40.711 19.403 40.492 20.258 42.142 20.959 43.873 21.216 45.754 21.398 47.092 21.335 48.407 21.181 49.695L20.798 51.96C20.297 54.076 19.541 56.001 18.866 57.518L17.099 56.734C17.824 55.102 18.619 52.961 19.058 50.667 16.886 49.341 14.347 48.606 11.812 48.774L11.676 46.846C11.992 46.823 12.306 46.813 12.62 46.813 14.972 46.813 17.276 47.475 19.345 48.58 19.397 47.731 19.416 46.874 19.298 46.019 18.717 41.758 15.835 38.025 13.092 34.94L12.228 33.972C10.247 31.768 6.887 28.864 4.875 25.904 4.938 26.605 4.999 27.309 5.045 28.034 5.552 29.278 6.172 30.498 6.892 31.746 7.688 33.131 8.515 34.558 9.098 36.098 10.202 39.003 10.378 42.093 10.548 45.08L11.505 62.078 9.572 62.19 8.617 45.192C8.454 42.348 8.285 39.415 7.289 36.788 6.764 35.406 6.023 34.112 5.235 32.751 5.295 35.58 5.278 38.304 5.271 40.478 5.262 42.627 5.155 45.443 4.405 48.184 3.625 51.013 2.238 53.394 .398 55.066 .078 55.359-.283 55.602-.627 55.866-.612 55.87 1.062 56.39 1.701 57.721 2.342 59.057 1.69 60.702 1.69 60.702 1.69 60.702-.003 60.182-.644 58.846-1.28 57.519-.644 55.895-.635 55.872-.978 56.135-1.305 56.417-1.658 56.668-2.141 57.013-2.625 57.358-3.084 57.736-4.267 58.714-4.974 59.706-5.182 60.689L-7.076 60.292C-6.77 58.846-5.867 57.524-4.315 56.243-3.821 55.836-3.301 55.463-2.782 55.095-2.137 54.632-1.492 54.173-.904 53.635 .665 52.208 1.855 50.148 2.538 47.672 2.981 46.058 3.145 44.452 3.233 42.929 2.264 43.752 1.201 44.442 .648 44.607-.046 44.815-.731 44.885-1.395 44.956-1.721 44.994-2.047 45.027-2.366 45.08-4.785 45.48-7.031 47.058-8.225 49.199L-9.916 48.254C-8.417 45.57-5.713 43.671-2.678 43.17-2.321 43.114-1.961 43.071-1.601 43.033-.999 42.972-.426 42.91 .096 42.755 .757 42.557 2.958 40.754 3.309 40.057 3.258 35.354 2.035 29.32 .866 24.443-.872 28.489-3.157 33.124-4.947 35.994-5.451 36.801-5.971 37.595-6.49 38.389-7.953 40.628-9.464 42.939-10.482 45.4-11.366 47.545-12.583 51.688-10.796 55.369L-12.54 56.21C-14.652 51.854-13.28 47.106-12.273 44.663-11.184 42.031-9.621 39.642-8.111 37.331-7.598 36.547-7.085 35.762-6.589 34.974-4.727 31.986-3.197 28.801-1.854 25.541-4.367 27.676-7.135 29.455-10.204 30.688-10.37 30.754-10.539 30.798-10.707 30.862-10.735 31.003-10.792 31.136-10.826 31.276-10.401 31.214-9.138 31.099-8.17 31.789-7.001 32.624-6.786 34.326-6.786 34.326-6.786 34.326-8.465 34.675-9.635 33.841-10.473 33.243-10.811 32.217-10.941 31.673-11.547 33.828-12.729 35.785-13.948 37.676-14.316 38.252-14.687 38.829-15.037 39.405L-15.644 40.393C-16.627 41.98-17.555 43.477-18.056 45.146-18.552 46.804-18.611 49.109-17.286 50.616L-18.736 51.892C-20.307 50.111-20.744 47.379-19.908 44.588-19.333 42.674-18.294 40.997-17.288 39.372L-16.693 38.404C-16.334 37.809-15.953 37.218-15.573 36.627-14.487 34.943-13.451 33.317-12.876 31.612-13.399 31.784-13.926 31.989-14.441 32.153-16.249 32.729-18.115 33.32-19.827 34.123-21.8 35.049-25.251 37.133-26.22 40.671L-28.086 40.161C-26.912 35.871-22.922 33.438-20.649 32.375-18.821 31.516-16.894 30.901-15.03 30.311-14.396 30.108-13.765 29.866-13.124 29.652-16.683 29.255-20.275 29.168-23.837 29.475-24.663 29.545-25.459 29.635-26.097 29.975-26.647 30.273-27.019 30.797-26.995 31.245L-28.927 31.35C-28.991 30.145-28.242 28.935-27.014 28.27-26.047 27.754-24.994 27.627-24 27.546-22.412 27.41-20.82 27.343-19.225 27.343-16.58 27.343-13.932 27.528-11.309 27.9L-9.188 27.988C-6.627 26.761-4.221 25.257-2.123 23.318-1.499 22.737-.866 22.099-.464 21.353-.428 21.285-.423 21.216-.394 21.149 .018 19.516 .19 17.821 .079 16.06 .025 15.216-1.5 3.798-2.972 .824" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,304.7603,212.1752)" d="M0 0C.063 .01 .126 .019 .189 .029 .484-1.548 .778-3.125 1.104-4.871 .437-4.217-.181-1.16 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,330.3867,185.54431)" d="M0 0C.798 1.663-.014 3.711-.014 3.711-.014 3.711-2.121 3.063-2.918 1.401-3.716-.262-2.904-2.311-2.904-2.311-2.904-2.311-.798-1.663 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,331.7275,196.00772)" d="M0 0C0 0 1.947-1.032 3.688-.42 5.427 .191 6.301 2.214 6.301 2.214 6.301 2.214 4.354 3.246 2.614 2.634 .874 2.023 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,322.0654,199.94083)" d="M0 0C0 0 2.408 .262 3.614 1.891 4.821 3.52 4.37 5.9 4.37 5.9 4.37 5.9 1.962 5.638 .755 4.009-.452 2.38 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,321.4443,186.3446)" d="M0 0C0 0-1.68 .35-2.849-.484-4.018-1.318-4.234-3.021-4.234-3.021-4.234-3.021-2.554-3.371-1.385-2.536-.215-1.702 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,289.4932,177.15073)" d="M0 0C.752 1.746-.169 3.821-.169 3.821-.169 3.821-2.312 3.066-3.064 1.321-3.817-.425-2.895-2.5-2.895-2.5-2.895-2.5-.753-1.746 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,305.6982,185.35343)" d="M0 0C0 0-.553 2.815-2.598 4.073-4.642 5.332-7.404 4.558-7.404 4.558-7.404 4.558-6.851 1.743-4.807 .484-2.762-.774 0 0 0 0" fill="currentColor"/>
+<path transform="matrix(1,0,0,-1,306.625,196.6351)" d="M0 0C0 0-.421 2.143-1.978 3.1-3.534 4.059-5.636 3.469-5.636 3.469-5.636 3.469-5.215 1.327-3.659 .369-2.103-.589 0 0 0 0" fill="currentColor"/>
+</g>
+</g>
+</g></svg></div>
+  <div class="tx">
+    深圳灵钰包装 · 纸盒产品培训工作台 v1.0<br>
+    仅用于内部产品概念学习、规格收集与向供应商核价协作 · 单文件离线可用
+  </div>
+</footer>
+
+</div>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+const state = {
+  box: "双插盒|Tuck End Box",
+  paper: "350gsm 白卡纸|350gsm Ivory Card (C1S)",
+  finish: "覆哑膜|Matte Lamination",
+  inside: "no",
+  insert: "不需要内衬|No Insert Needed",
+  art: "has_ai_pdf",
+  previewMode: "cn"
+};
+
+function splitBi(v) {
+  const parts = String(v).split("|");
+  return { cn: parts[0] || "", en: parts[1] || parts[0] || "" };
+}
+
+function bindSeg(id, key) {
+  const wrap = document.getElementById(id);
+  wrap.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll("button").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      state[key] = btn.dataset.v;
+      updateSpec();
+    });
+  });
+}
+
+function getSelectedCrafts() {
+  const chips = Array.from(document.querySelectorAll("#craftChips .chip.on"));
+  if (!chips.length) return [{ cn: "待确认", en: "TBD" }];
+  return chips.map(c => splitBi(c.dataset.v));
+}
+
+function buildTexts() {
+  const box = splitBi(state.box);
+  const paper = splitBi(state.paper);
+  const finish = splitBi(state.finish);
+  const ins = splitBi(state.insert);
+  const crafts = getSelectedCrafts();
+  const craftCn = crafts.map(x => x.cn).join(" + ");
+  const craftEn = crafts.map(x => x.en).join(" + ");
+
+  const qty = Math.max(0, parseInt(document.getElementById("inQty").value, 10) || 0);
+  const L = document.getElementById("inL").value.trim();
+  const W = document.getElementById("inW").value.trim();
+  const H = document.getElementById("inH").value.trim();
+  const unit = document.getElementById("inUnit").value;
+  const dimOk = L && W && H;
+  const dimStr = dimOk ? `${L} × ${W} × ${H} ${unit}` : "待确认（长×宽×高）";
+  const dimEn = dimOk ? `${L} x ${W} x ${H} ${unit} (folded)` : "TBD (L x W x H folded)";
+
+  const leadCn = qty > 0 && qty < 5000 ? "约 11~13 天（<5,000 个参考）" : (qty >= 5000 ? "≥5,000 个，请工厂单独核准交期" : "待确认数量");
+  const leadEn = qty > 0 && qty < 5000 ? "approx. 11–13 days (for qty < 5,000 pcs)" : "to be confirmed with production schedule";
+
+  const insideCn = state.inside === "yes" ? "需要内部印刷（请按双面/内印核价）" : "不需要（仅外部印刷）";
+  const insideEn = state.inside === "yes" ? "Yes – Inside printing required (higher cost than outside-only)" : "No – Outside printing only";
+
+  const artCn = state.art === "has_ai_pdf" ? "客户已有 AI / PDF 设计图" : "需先出空白刀模图（仅含尺寸）供客户设计，后续提供 AI / PDF";
+  const artEn = state.art === "has_ai_pdf" ? "AI or PDF vector file ready" : "Need blank dieline template (dimensions only) for artwork design, then provide AI / PDF";
+
+  const cnText =
+`【定制纸盒核价单 · 灵钰包装】
+1. 盒子类型：${box.cn}
+2. 折叠后尺寸：${dimStr}
+3. 纸张种类：${paper.cn}
+4. 采购数量：${qty ? qty.toLocaleString() + " 个" : "待确认"}
+5. 表面处理：${finish.cn}
+6. Logo 工艺：${craftCn}
+7. 内部印刷：${insideCn}
+8. 内衬要求：${ins.cn}
+9. 设计图/刀模：${artCn}
+10. 参考交期：${leadCn}
+
+请帮忙核一下上述规格的单价、打样费与准确交期${state.art === "need_dieline" ? "，并麻烦提供对应尺寸的空白刀模图" : ""}，谢谢！`;
+
+  const enText =
+`Hi! To give you an accurate quotation for your custom paper boxes, please kindly confirm the following specifications:
+
+1. Box Style: ${box.en}
+2. Folded Dimensions (L x W x H): ${dimEn}
+3. Paper Material: ${paper.en}
+4. Quantity: ${qty ? qty.toLocaleString() + " pcs" : "TBD"}
+5. Surface Finish: ${finish.en}
+6. Logo / Printing Craft: ${craftEn}
+7. Inside Printing: ${insideEn}
+8. Insert / Tray: ${ins.en}
+9. Artwork Format: ${artEn} (AI or PDF format required for production)
+10. Est. Production Lead Time: ${leadEn}
+
+${state.art === "need_dieline" ? "Once the folded dimensions are confirmed, we can request a blank dieline template (with dimensions only) from our factory so your designer can place the artwork directly.\n\n" : ""}Please let me know if any detail needs adjustment so we can calculate the best price for you!`;
+
+  return { box, paper, finish, ins, craftCn, qty, dimOk, dimStr, leadCn, insideCn, artCn, cnText, enText };
+}
+
+function updateSpec() {
+  const d = buildTexts();
+  const missing = [];
+  if (!d.qty) missing.push("数量");
+  if (!d.dimOk) missing.push("折叠后尺寸");
+  if (document.querySelectorAll("#craftChips .chip.on").length === 0) missing.push("Logo工艺");
+
+  const badge = document.getElementById("readyBadge");
+  if (missing.length === 0) {
+    badge.className = "ready-badge ok";
+    badge.textContent = "✓ 核心规格已齐 · 可直接向供应商核价";
+  } else {
+    badge.className = "ready-badge warn";
+    badge.textContent = `⚠ 待补充：${missing.join("、")}`;
+  }
+
+  document.getElementById("oBoxPaper").textContent = `${d.box.cn} · ${d.paper.cn}`;
+  document.getElementById("oDim").textContent = d.dimStr;
+  document.getElementById("oQtyLead").textContent = `${d.qty ? d.qty.toLocaleString() + " 个" : "未填"} ｜ ${d.leadCn}`;
+  document.getElementById("oCraft").textContent = `${d.finish.cn} · ${d.craftCn}`;
+  document.getElementById("oInside").textContent = state.inside === "yes" ? "需要内部印刷（价格更高）" : "仅外印（不含内印）";
+  document.getElementById("oInsertArt").textContent = `${d.ins.cn} · ${state.art === "has_ai_pdf" ? "AI/PDF" : "需空白刀模图"}`;
+
+  document.getElementById("insideWarn").style.display = state.inside === "yes" ? "block" : "none";
+  document.getElementById("dielineTip").style.display = state.art === "need_dieline" ? "block" : "none";
+
+  document.querySelectorAll("#qtyPresets button").forEach(b => {
+    b.classList.toggle("on", Number(b.dataset.q) === d.qty);
+  });
+
+  document.getElementById("previewBox").textContent = state.previewMode === "cn" ? d.cnText : d.enText;
+  document.getElementById("btnCopyOther").textContent = state.previewMode === "cn" ? "复制英文对客版" : "复制中文对厂版";
+}
+
+function switchPreview(mode) {
+  state.previewMode = mode;
+  document.getElementById("tabCn").classList.toggle("on", mode === "cn");
+  document.getElementById("tabEn").classList.toggle("on", mode === "en");
+  updateSpec();
+}
+
+function copyCurrentSpec() {
+  const d = buildTexts();
+  const text = state.previewMode === "cn" ? d.cnText : d.enText;
+  copyText(text, state.previewMode === "cn" ? "已复制对工厂中文询价单" : "已复制对客英文确认话术");
+}
+
+function copyOtherSpec() {
+  const d = buildTexts();
+  const other = state.previewMode === "cn" ? "en" : "cn";
+  copyText(other === "cn" ? d.cnText : d.enText, other === "cn" ? "已复制对工厂中文询价单" : "已复制对客英文确认话术");
+}
+
+function copyText(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) { settled = true; fallbackCopy(text, msg); }
+    }, 300);
+    navigator.clipboard.writeText(text).then(() => {
+      if (!settled) { settled = true; clearTimeout(timer); showToast(msg); }
+    }).catch(() => {
+      if (!settled) { settled = true; clearTimeout(timer); fallbackCopy(text, msg); }
+    });
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(msg); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function toggleChk(el) {
+  el.classList.toggle("done");
+  const done = document.querySelectorAll("#chkGrid .chk-item.done").length;
+  document.getElementById("chkProgress").textContent = `已确认 ${done} / 9 项`;
+}
+
+// Quiz
+let answered = 0, correct = 0;
+function ans(btn, idx) {
+  const q = btn.closest(".q");
+  if (q.dataset.done) return;
+  q.dataset.done = "1";
+  const right = Number(q.dataset.ans);
+  const opts = q.querySelectorAll(".opt");
+  opts.forEach((b, i) => {
+    b.disabled = true;
+    if (i === right) b.classList.add("right");
+    else if (i === idx) b.classList.add("wrong");
+  });
+  q.querySelector(".explain").classList.add("show");
+  answered++;
+  if (idx === right) correct++;
+  document.getElementById("qScore").textContent = `${correct} / 5`;
+  if (answered === 5) {
+    document.getElementById("qMsg").textContent = correct === 5
+      ? "全对过关！你已经掌握纸盒概念认知与核价规格收集要领。"
+      : `已完成全部 5 题（答对 ${correct} 题），建议复看解析再测一次。`;
+  }
+}
+
+function resetQuiz() {
+  answered = 0; correct = 0;
+  document.querySelectorAll("#quiz .q").forEach(q => {
+    delete q.dataset.done;
+    q.querySelectorAll(".opt").forEach(b => {
+      b.disabled = false;
+      b.classList.remove("right", "wrong");
+    });
+    q.querySelector(".explain").classList.remove("show");
+  });
+  document.getElementById("qScore").textContent = "0 / 5";
+  document.getElementById("qMsg").textContent = "完成全部 5 题，检验纸盒规格收集与报价基本功";
+}
+
+// Bindings
+bindSeg("segBox", "box");
+bindSeg("segPaper", "paper");
+bindSeg("segFinish", "finish");
+bindSeg("segInside", "inside");
+bindSeg("segInsert", "insert");
+bindSeg("segArt", "art");
+
+document.querySelectorAll("#craftChips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    chip.classList.toggle("on");
+    updateSpec();
+  });
+});
+
+["inQty", "inL", "inW", "inH", "inUnit"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateSpec);
+  document.getElementById(id).addEventListener("change", updateSpec);
+});
+
+document.querySelectorAll("#qtyPresets button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("inQty").value = btn.dataset.q;
+    updateSpec();
+  });
+});
+
+// Nav active & mobile close
+const navLinks = Array.from(document.querySelectorAll("#nav a"));
+navLinks.forEach(a => a.addEventListener("click", () => {
+  document.querySelector(".sidebar").classList.remove("open");
+}));
+const secs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+window.addEventListener("scroll", () => {
+  const y = window.scrollY + 120;
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+}, { passive: true });
+
+updateSpec();
+</script>
+
+<style>
+.ly-home-fab{
+  position:fixed;right:18px;bottom:18px;z-index:998;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 15px;border-radius:999px;
+  background:rgba(34,60,42,0.92);color:#FFFCF6 !important;
+  font-size:13px;font-weight:600;text-decoration:none !important;
+  box-shadow:0 6px 20px rgba(20,27,22,0.22);
+  border:1px solid rgba(255,252,246,0.22);
+  backdrop-filter:blur(6px);
+  transition:transform .16s ease,background .16s ease;
+}
+.ly-home-fab:hover{background:#B4703A;transform:translateY(-2px);}
+@media (max-width:640px){
+  .ly-home-fab{right:12px;bottom:14px;padding:8px 13px;font-size:12px;}
+}
+</style>
+<a class="ly-home-fab" href="./index.html" title="返回灵钰包装全品类产品培训中心">← 全部产品</a>
+
+</body>
+</html>
